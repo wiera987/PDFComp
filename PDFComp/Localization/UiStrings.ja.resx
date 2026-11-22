@@ -695,4 +695,15 @@ N／Pは左右いずれかのPDF表示にキーボードフォーカスがある
   <data name="PdfiumViewer.PasswordForm._cancelButton.Text" xml:space="preserve">
     <value>キャンセル</value>
   </data>
+  <data name="Panel.ConfirmExternalLink" xml:space="preserve">
+    <value>Windowsで次の宛先を開きます。信頼できますか？
+宛先を信頼できる場合にだけ［OK］を押してください。</value>
+  </data>
+  <data name="Panel.ConfirmExternalWebsite" xml:space="preserve">
+    <value>Windowsで次のサイトを開きます。信頼できますか？
+リンク先のサイトが信頼できる場合にだけ［OK］を押してください。</value>
+  </data>
+  <data name="Panel.ExternalLinkDestination" xml:space="preserve">
+    <value>宛先</value>
+  </data>
 </root>

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Data;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,6 +22,7 @@ namespace PDFComp
         private PdfRotation _rotation = PdfRotation.Rotate0;
         private PdfPoint _contextMenuPosition;
         private PdfSearchManager _searchManager;
+        private Uri _documentUri;
         private int _pageReading;
         private bool _mouseDrag = false;
         private PdfPoint _mouseDown;
@@ -289,6 +292,7 @@ namespace PDFComp
             toolStrip1.PerformLayout();
             this.MouseWheel += PdfPanel_MouseWheel;
 
+            pdfViewer.LinkClick += PdfViewer_LinkClick;
             pdfViewer.PanelBookmarkClosed += PanelBookmarkClosed;
             pdfViewer.Renderer.DisplayRectangleChanged += Renderer_DisplayRectangleChanged;
             pdfViewer.Renderer.MouseDown += Renderer_MouseDown;
@@ -708,9 +712,18 @@ namespace PDFComp
 
         public void OpenFile(string fileName)
         {
+            string fullPath = Path.GetFullPath(fileName);
             BeginHistoryDocumentChange();
+            _documentUri = null;
             pdfViewer.Document?.Dispose();
-            pdfViewer.Document = PdfDocument.Load(this.ParentForm, fileName);
+            pdfViewer.Document = PdfDocument.Load(this.ParentForm, fullPath);
+
+            // An explicit file URI preserves escapes when resolving relative links.
+            if (Uri.TryCreate(fullPath, UriKind.Absolute, out var fileUri))
+            {
+                Uri.TryCreate(fileUri.AbsoluteUri, UriKind.Absolute, out _documentUri);
+            }
+
             pdfViewer.Renderer.Zoom = _zoom;
             pdfViewer.Renderer.Rotation = _rotation;
 
@@ -730,6 +743,124 @@ namespace PDFComp
             _pageReading = 0;
             timerPageData.Enabled = true;
             EndHistoryDocumentChange();
+        }
+
+        /// <summary>
+        /// Confirms the PDF's external target before asking the Windows Shell to open it.
+        /// </summary>
+        private void PdfViewer_LinkClick(object sender, LinkClickEventArgs e)
+        {
+            if (e.Handled || string.IsNullOrEmpty(e.Link.Uri))
+            {
+                return;
+            }
+
+            e.Handled = true;
+            if (e.Link.TargetPage.HasValue)
+            {
+                return;
+            }
+
+            string target = ResolveShellTarget(e.Link.Uri, _documentUri);
+            if (target == null)
+            {
+                return;
+            }
+
+            bool isWebsite = Uri.TryCreate(target, UriKind.Absolute, out var uri) &&
+                (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+            string message = isWebsite
+                ? UiLanguages.Text("Panel.ConfirmExternalWebsite",
+                    "Windows will open the following site. Do you trust this site?" + Environment.NewLine +
+                    "Click OK only if you trust it.")
+                : UiLanguages.Text("Panel.ConfirmExternalLink",
+                    "Windows will open the following destination. Do you trust it?" + Environment.NewLine +
+                    "Click OK only if you trust it.");
+            string destination = UiLanguages.Text("Panel.ExternalLinkDestination", "Destination");
+            string prompt = message + Environment.NewLine + Environment.NewLine + destination + Environment.NewLine + target;
+            if (MessageBox.Show(this, prompt, "PDFComp",
+                MessageBoxButtons.OKCancel, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.OK)
+            {
+                OpenShellTarget(target);
+            }
+        }
+
+        /// <summary>
+        /// Use the URI supplied by the Viewer when PDFium has applied a document base.
+        /// Resolve a remaining relative reference against the opened PDF's location.
+        /// </summary>
+        private static string ResolveShellTarget(string target, Uri documentUri)
+        {
+            if (!IsDisplayableShellTarget(target))
+            {
+                return null;
+            }
+
+            // A reference beginning with "//" inherits the base URI's scheme.
+            if (!target.StartsWith("//", StringComparison.Ordinal) &&
+                Uri.TryCreate(target, UriKind.Absolute, out _))
+            {
+                return target;
+            }
+
+            if (documentUri != null && Uri.TryCreate(target, UriKind.Relative, out var reference) &&
+                Uri.TryCreate(documentUri, reference, out var resolved))
+            {
+                target = resolved.AbsoluteUri;
+                return IsDisplayableShellTarget(target) ? target : null;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Rejects text that could obscure the target shown in the confirmation.
+        /// </summary>
+        private static bool IsDisplayableShellTarget(string target)
+        {
+            if (string.IsNullOrEmpty(target) || target != target.Trim())
+            {
+                return false;
+            }
+
+            for (int i = 0; i < target.Length; i++)
+            {
+                char character = target[i];
+                if (char.IsControl(character) || character == '"' || character == '\u2028' ||
+                    character == '\u2029' || CharUnicodeInfo.GetUnicodeCategory(target, i) == UnicodeCategory.Format)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Pass the confirmed text directly to the system association. Suppress
+        /// Shell error dialogs while retaining the operating system's security prompts.
+        /// </summary>
+        private void OpenShellTarget(string target)
+        {
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = target,
+                UseShellExecute = true,
+                ErrorDialog = false
+            };
+
+            Process process;
+            try
+            {
+                process = Process.Start(startInfo);
+            }
+            catch (Win32Exception ex)
+            {
+                Debug.WriteLine("Failed to open the external target. " + ex.Message);
+                return;
+            }
+
+            process?.Dispose();
         }
 
         private void ToolStripButtonPrevPage_Click(object sender, EventArgs e)

@@ -694,4 +694,15 @@ Geben Sie das Passwort ein, um es zu öffnen.</value>
   <data name="PdfiumViewer.PasswordForm._cancelButton.Text" xml:space="preserve">
     <value>Abbrechen</value>
   </data>
+  <data name="Panel.ConfirmExternalLink" xml:space="preserve">
+    <value>Windows öffnet das folgende Ziel. Vertrauen Sie diesem Ziel?
+Klicken Sie nur auf „OK“, wenn Sie dem Ziel vertrauen.</value>
+  </data>
+  <data name="Panel.ConfirmExternalWebsite" xml:space="preserve">
+    <value>Windows öffnet die folgende Website. Vertrauen Sie dieser Website?
+Klicken Sie nur auf „OK“, wenn Sie der Website vertrauen.</value>
+  </data>
+  <data name="Panel.ExternalLinkDestination" xml:space="preserve">
+    <value>Ziel</value>
+  </data>
 </root>

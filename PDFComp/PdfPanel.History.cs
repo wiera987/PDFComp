@@ -518,8 +518,8 @@ namespace PDFComp
             }
             _historyLinkEvent = e;
             var pending = _linkJump;
-            // Observe the existing default link action; URI launching and Handled
-            // semantics remain owned by PdfiumViewer. Ignore stale callbacks.
+            // Record the Viewer navigation after the click handlers have returned.
+            // Ignore callbacks superseded by another navigation or document load.
             BeginInvoke((Action)(() =>
             {
                 if (ReferenceEquals(_linkJump, pending) && !IsDisposed)
@@ -558,6 +558,17 @@ namespace PDFComp
             {
                 return;
             }
+
+            // Outline entries without a page can still be selected in the tree.
+            // Record history only for entries that can navigate within the document.
+            var bookmark = e.Node?.Tag as PdfBookmark;
+            var document = pdfViewer.Document;
+            if (bookmark == null || document == null || bookmark.PageIndex < 0 || bookmark.PageIndex >= document.PageCount)
+            {
+                _bookmarkJump = null;
+                return;
+            }
+
             CompleteHistoryLinkJump();
             if (!TryCaptureHistoryView(out _bookmarkJump))
             {

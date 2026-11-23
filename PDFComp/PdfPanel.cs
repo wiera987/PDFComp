@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Data;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Text;
+using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
@@ -15,7 +16,7 @@ using System.Runtime.CompilerServices;
 
 namespace PDFComp
 {
-    public partial class PdfPanel : UserControl
+    public partial class PdfPanel : UserControl, IMessageFilter
     {
         readonly int pagesPerTick = 10;
         private double _zoom = 1.0;
@@ -23,6 +24,16 @@ namespace PDFComp
         private PdfPoint _contextMenuPosition;
         private PdfSearchManager _searchManager;
         private Uri _documentUri;
+        private enum SourceState { Idle, Loading, Failed, LocalFileOnly }
+        private string _openedSource;
+        private string _lastLocalFile;
+        private string _sourceError;
+        private bool _sourceErrorDismissed;
+        private SourceState _sourceState;
+        private int _sourceEditVersion;
+        private bool _updatingSourceText;
+        private CancellationTokenSource _openCancellation;
+
         private int _pageReading;
         private bool _mouseDrag = false;
         private PdfPoint _mouseDown;
@@ -303,14 +314,20 @@ namespace PDFComp
             UiLanguages.Current.Bind(pdfViewer, "PdfiumViewer");
             UiLanguages.Bind(this, () =>
             {
-                openFileDialog.Title = toolStripButtonOpen.Text;
-                openFileDialog.Filter = UiLanguages.Text("Common.AllFilesFilter", "All files (*.*)|*.*");
+                RefreshSourceUi();
             }, contextMenuStripPdf);
+            Disposed += (sender, args) =>
+            {
+                Application.RemoveMessageFilter(this);
+                CancelFileOpen(false);
+                pdfViewer.Document?.Dispose();
+            };
 
             pdfViewer.Renderer.ZoomMin = 0.1;
             pdfViewer.Renderer.ZoomMax = 9.0;
 
             _pageReading = -1;
+            Application.AddMessageFilter(this);
         }
 
         /// <summary>
@@ -671,78 +688,177 @@ namespace PDFComp
             }
         }
 
-        private void PdfPanel_DragEnter(object sender, DragEventArgs e)
+        public void FocusAddress()
         {
-            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            toolStripTextBoxFile.TextBox.Focus();
+            toolStripTextBoxFile.TextBox.SelectAll();
+        }
+
+        // ToolStrip handles Escape before KeyDown. Intercept it only for this address editor.
+        bool IMessageFilter.PreFilterMessage(ref Message message)
+        {
+            if (message.Msg == 0x100 && message.WParam.ToInt32() == (int)Keys.Escape &&
+                ModifierKeys == Keys.None && toolStripTextBoxFile.TextBox.IsHandleCreated &&
+                message.HWnd == toolStripTextBoxFile.TextBox.Handle)
             {
-                e.Effect = DragDropEffects.All;
+                CancelFileOpen();
+                toolStripTextBoxFile.TextBox.SelectAll();
+                return true;
             }
-            else
+            return false;
+        }
+
+        private async void ToolStripButtonBrowse_Click(object sender, EventArgs e)
+        {
+            await BrowseFileAsync();
+        }
+
+        // Let the caller confirm the selection before changing the panel's document or address.
+        internal (string FileName, string Address) SelectLocalPdf(string title = null)
+        {
+            return LocalPdfDialog.Show(ParentForm, _lastLocalFile, title);
+        }
+
+        /// <summary>
+        /// Always selects a local file, independently of the edited or displayed address.
+        /// A URL entered in the picker is returned to the address bar for Enter to confirm.
+        /// </summary>
+        public async Task BrowseFileAsync()
+        {
+            try
             {
-                e.Effect = DragDropEffects.None;
+                var selection = SelectLocalPdf();
+                if (selection.Address != null)
+                {
+                    CancelFileOpen(false);
+                    SetSourceText(selection.Address);
+                    _sourceState = SourceState.LocalFileOnly;
+                    RefreshSourceUi();
+                    FocusAddress();
+                }
+                else if (selection.FileName != null)
+                {
+                    _lastLocalFile = selection.FileName;
+                    await OpenFileAsync(selection.FileName);
+                }
+            }
+            catch (COMException ex)
+            {
+                SetSourceFailure(_openedSource, ex.Message);
             }
         }
 
-        private void PdfPanel_DragDrop(object sender, DragEventArgs e)
+        private async void ToolStripTextBoxFile_KeyDown(object sender, KeyEventArgs e)
         {
-            string[] files = (string[])e.Data.GetData(DataFormats.FileDrop, false);
+            if (e.KeyCode == Keys.Enter && e.Modifiers == Keys.None)
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                if (!string.IsNullOrWhiteSpace(toolStripTextBoxFile.Text))
+                {
+                    await OpenFileAsync(toolStripTextBoxFile.Text);
+                }
+            }
+        }
 
-            if (files.Length == 1)
+        private void ToolStripTextBoxFile_TextChanged(object sender, EventArgs e)
+        {
+            if (!_updatingSourceText)
+            {
+                _sourceEditVersion++;
+                if (_openCancellation == null)
+                {
+                    _sourceState = SourceState.Idle;
+                    _sourceError = null;
+                    RefreshSourceUi();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Prepares a PDF without discarding the current document or unconfirmed edits.
+        /// Only the latest request on this panel may commit its result.
+        /// </summary>
+        public async Task OpenFileAsync(string source)
+        {
+            source = PdfSource.NormalizeSource(source);
+            if (IsDisposed || Disposing || string.IsNullOrEmpty(source))
+            {
+                return;
+            }
+
+            var (cancellation, editVersion) = BeginFileOpen(source);
+            PdfDocument pendingDocument = null;
+
+            try
+            {
+                var opened = await PdfSource.OpenAsync(ParentForm, source, cancellation.Token);
+                pendingDocument = opened.Document;
+
+                cancellation.Token.ThrowIfCancellationRequested();
+                if (!IsCurrentFileOpen(cancellation))
+                {
+                    return;
+                }
+
+                ShowDocument(pendingDocument, source, opened.DocumentUri, editVersion == _sourceEditVersion);
+                pendingDocument = null; // The viewer now owns the document.
+                _sourceState = SourceState.Idle;
+            }
+            catch (Exception ex) when (IsFileOpenFailure(ex, cancellation))
+            {
+                ReportFileOpenFailure(source, cancellation, ex);
+            }
+            finally
+            {
+                FinishFileOpen(cancellation, pendingDocument);
+            }
+        }
+
+        private void SourceErrorDetails_Click(object sender, EventArgs e)
+        {
+            if (_sourceState == SourceState.Failed)
+            {
+                MessageBox.Show(this, _sourceError, UiLanguages.Text("Common.Error", "Error"),
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SourceErrorClose_Click(object sender, EventArgs e)
+        {
+            // Dismissing the notice leaves the failed address available for Enter to retry.
+            _sourceErrorDismissed = true;
+            RefreshSourceUi();
+            toolStripTextBoxFile.TextBox.Focus();
+        }
+
+        private void PdfPanel_DragEnter(object sender, DragEventArgs e)
+        {
+            e.Effect = GetDropSources(e.Data) == null ? DragDropEffects.None
+                : (e.AllowedEffect & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy
+                : e.AllowedEffect & DragDropEffects.Link;
+        }
+
+        private async void PdfPanel_DragDrop(object sender, DragEventArgs e)
+        {
+            string[] sources = GetDropSources(e.Data);
+            if (sources == null || sources.Length == 0)
+            {
+                return;
+            }
+
+            // Mark this pane as last active so Ctrl+L focuses its address field.
+            Parent.Parent.Tag = this.Name;
+
+            if (sources.Length == 1)
             {
                 // Drop only the first file.
-                string fileName = files[0];
-                OpenFile(fileName);
+                await OpenFileAsync(sources[0]);
             }
             else
             {
                 // Drop in FormMain.
-                ((FormMain)FindForm()).OpenFiles(files);
+                await ((FormMain)FindForm()).OpenFilesAsync(sources);
             }
-        }
-
-        private void ToolStripButtonOpen_Click(object sender, EventArgs e)
-        {
-            openFileDialog.FileName = toolStripTextBoxFile.Text;
-            if (openFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                string fileName = openFileDialog.FileName;
-                OpenFile(fileName);
-            }
-        }
-
-        public void OpenFile(string fileName)
-        {
-            string fullPath = Path.GetFullPath(fileName);
-            BeginHistoryDocumentChange();
-            _documentUri = null;
-            pdfViewer.Document?.Dispose();
-            pdfViewer.Document = PdfDocument.Load(this.ParentForm, fullPath);
-
-            // An explicit file URI preserves escapes when resolving relative links.
-            if (Uri.TryCreate(fullPath, UriKind.Absolute, out var fileUri))
-            {
-                Uri.TryCreate(fileUri.AbsoluteUri, UriKind.Absolute, out _documentUri);
-            }
-
-            pdfViewer.Renderer.Zoom = _zoom;
-            pdfViewer.Renderer.Rotation = _rotation;
-
-            toolStripLabelPage.Text = 1.ToString();
-            toolStripLabelPages.Text = pdfViewer.Document.PageCount.ToString();
-            toolStripTextBoxFile.Text = fileName;                   // Drop only the first file.
-            toolStripTextBoxFile.SelectionStart = fileName.Length;  // Move the caret to the end of the text box
-            toolStripTextBoxFile.ToolTipText = fileName;
-
-            pdfViewer.Renderer.Markers.Clear();
-            pdfViewer.SelectBookmarkForPage(0);                     // Set the first page bookmark to selected
-
-            var parentForm = FindForm() as FormMain;
-            parentForm?.PagePairClearAll();
-
-            // Load PageData with Timer event.
-            _pageReading = 0;
-            timerPageData.Enabled = true;
-            EndHistoryDocumentChange();
         }
 
         /// <summary>

@@ -31,7 +31,7 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PdfPanel));
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.toolStripButtonOpen = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButtonBrowse = new System.Windows.Forms.ToolStripButton();
             this.toolStripTextBoxFile = new System.Windows.Forms.ToolStripTextBox();
             this.toolStripButtonNextPage = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonPrevPage = new System.Windows.Forms.ToolStripButton();
@@ -42,7 +42,11 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripButtonHistoryForward = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonHistoryBack = new System.Windows.Forms.ToolStripButton();
-            this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
+            this.toolStripLabelSourceStatus = new System.Windows.Forms.ToolStripLabel();
+            this.sourceErrorBar = new System.Windows.Forms.TableLayoutPanel();
+            this.labelSourceError = new System.Windows.Forms.Label();
+            this.linkLabelSourceErrorDetails = new System.Windows.Forms.LinkLabel();
+            this.buttonSourceErrorClose = new System.Windows.Forms.Button();
             this.pdfViewer = new PdfiumViewer.PdfViewer();
             this.contextMenuStripPdf = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.clearMarkersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -52,14 +56,16 @@
             this.selectAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.timerPageData = new System.Windows.Forms.Timer(this.components);
             this.toolStrip1.SuspendLayout();
+            this.sourceErrorBar.SuspendLayout();
             this.contextMenuStripPdf.SuspendLayout();
             this.SuspendLayout();
             // 
             // toolStrip1
             // 
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripButtonOpen,
+            this.toolStripButtonBrowse,
             this.toolStripTextBoxFile,
+            this.toolStripLabelSourceStatus,
             this.toolStripButtonNextPage,
             this.toolStripButtonPrevPage,
             this.toolStripLabelPages,
@@ -75,24 +81,27 @@
             this.toolStrip1.TabIndex = 0;
             this.toolStrip1.Text = "toolStrip1";
             // 
-            // toolStripButtonOpen
+            // toolStripButtonBrowse
             // 
-            this.toolStripButtonOpen.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.toolStripButtonOpen.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.toolStripButtonOpen.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonOpen.Image")));
-            this.toolStripButtonOpen.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButtonOpen.Name = "toolStripButtonOpen";
-            this.toolStripButtonOpen.Size = new System.Drawing.Size(40, 22);
-            this.toolStripButtonOpen.Text = "Open";
-            this.toolStripButtonOpen.ToolTipText = "Open PDF file.";
-            this.toolStripButtonOpen.Click += new System.EventHandler(this.ToolStripButtonOpen_Click);
+            this.toolStripButtonBrowse.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.toolStripButtonBrowse.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.toolStripButtonBrowse.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonBrowse.Image")));
+            this.toolStripButtonBrowse.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButtonBrowse.Name = "toolStripButtonBrowse";
+            this.toolStripButtonBrowse.Size = new System.Drawing.Size(40, 22);
+            this.toolStripButtonBrowse.Text = "Browse...";
+            this.toolStripButtonBrowse.ToolTipText = "Select a local PDF file.";
+            this.toolStripButtonBrowse.Click += new System.EventHandler(this.ToolStripButtonBrowse_Click);
             // 
             // toolStripTextBoxFile
             // 
+            this.toolStripTextBoxFile.AccessibleName = "PDF path or URL";
             this.toolStripTextBoxFile.Font = new System.Drawing.Font("Yu Gothic UI", 9F);
             this.toolStripTextBoxFile.Margin = new System.Windows.Forms.Padding(1, 0, 4, 0);
             this.toolStripTextBoxFile.Name = "toolStripTextBoxFile";
             this.toolStripTextBoxFile.Size = new System.Drawing.Size(280, 25);
+            this.toolStripTextBoxFile.TextChanged += new System.EventHandler(this.ToolStripTextBoxFile_TextChanged);
+            this.toolStripTextBoxFile.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ToolStripTextBoxFile_KeyDown);
             // 
             // toolStripButtonNextPage
             // 
@@ -181,21 +190,78 @@
             this.toolStripButtonHistoryBack.Size = new System.Drawing.Size(23, 22);
             this.toolStripButtonHistoryBack.Text = "HistoryBack";
             this.toolStripButtonHistoryBack.ToolTipText = "Back in View History";
-            // 
-            // openFileDialog
-            // 
-            this.openFileDialog.DefaultExt = "pdf";
-            this.openFileDialog.FileName = "openFileDialog1";
-            // 
+            //
+            // toolStripLabelSourceStatus
+            //
+            this.toolStripLabelSourceStatus.Name = "toolStripLabelSourceStatus";
+            this.toolStripLabelSourceStatus.Visible = false;
+            //
+            // sourceErrorBar
+            //
+            this.sourceErrorBar.AutoSize = true;
+            this.sourceErrorBar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.sourceErrorBar.BackColor = System.Drawing.SystemColors.Info;
+            this.sourceErrorBar.ColumnCount = 3;
+            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.sourceErrorBar.Controls.Add(this.labelSourceError, 0, 0);
+            this.sourceErrorBar.Controls.Add(this.linkLabelSourceErrorDetails, 1, 0);
+            this.sourceErrorBar.Controls.Add(this.buttonSourceErrorClose, 2, 0);
+            this.sourceErrorBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.sourceErrorBar.Location = new System.Drawing.Point(0, 25);
+            this.sourceErrorBar.Name = "sourceErrorBar";
+            this.sourceErrorBar.Padding = new System.Windows.Forms.Padding(6, 3, 3, 3);
+            this.sourceErrorBar.RowCount = 1;
+            this.sourceErrorBar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.sourceErrorBar.Size = new System.Drawing.Size(600, 29);
+            this.sourceErrorBar.TabIndex = 1;
+            this.sourceErrorBar.Visible = false;
+            //
+            // labelSourceError
+            //
+            this.labelSourceError.AccessibleRole = System.Windows.Forms.AccessibleRole.Alert;
+            this.labelSourceError.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.labelSourceError.AutoSize = true;
+            this.labelSourceError.ForeColor = System.Drawing.SystemColors.InfoText;
+            this.labelSourceError.Name = "labelSourceError";
+            this.labelSourceError.TabIndex = 0;
+            this.labelSourceError.Text = "Unable to load the PDF.";
+            this.labelSourceError.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // linkLabelSourceErrorDetails
+            //
+            this.linkLabelSourceErrorDetails.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.linkLabelSourceErrorDetails.AutoSize = true;
+            this.linkLabelSourceErrorDetails.Name = "linkLabelSourceErrorDetails";
+            this.linkLabelSourceErrorDetails.TabIndex = 1;
+            this.linkLabelSourceErrorDetails.TabStop = true;
+            this.linkLabelSourceErrorDetails.Text = "Details";
+            this.linkLabelSourceErrorDetails.Click += new System.EventHandler(this.SourceErrorDetails_Click);
+            //
+            // buttonSourceErrorClose
+            //
+            this.buttonSourceErrorClose.AccessibleName = "Close error notification";
+            this.buttonSourceErrorClose.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.buttonSourceErrorClose.FlatAppearance.BorderSize = 0;
+            this.buttonSourceErrorClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonSourceErrorClose.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.buttonSourceErrorClose.Name = "buttonSourceErrorClose";
+            this.buttonSourceErrorClose.Size = new System.Drawing.Size(23, 23);
+            this.buttonSourceErrorClose.TabIndex = 2;
+            this.buttonSourceErrorClose.Text = "×";
+            this.buttonSourceErrorClose.UseVisualStyleBackColor = true;
+            this.buttonSourceErrorClose.Click += new System.EventHandler(this.SourceErrorClose_Click);
+            //
             // pdfViewer
-            // 
+            //
             this.pdfViewer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pdfViewer.Location = new System.Drawing.Point(0, 25);
             this.pdfViewer.Name = "pdfViewer";
             this.pdfViewer.ShowBookmarks = false;
             this.pdfViewer.ShowToolbar = false;
             this.pdfViewer.Size = new System.Drawing.Size(600, 590);
-            this.pdfViewer.TabIndex = 1;
+            this.pdfViewer.TabIndex = 2;
             // 
             // contextMenuStripPdf
             // 
@@ -257,6 +323,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.pdfViewer);
+            this.Controls.Add(this.sourceErrorBar);
             this.Controls.Add(this.toolStrip1);
             this.Name = "PdfPanel";
             this.Size = new System.Drawing.Size(600, 615);
@@ -265,6 +332,8 @@
             this.Enter += new System.EventHandler(this.PdfPanel_Enter);
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
+            this.sourceErrorBar.ResumeLayout(false);
+            this.sourceErrorBar.PerformLayout();
             this.contextMenuStripPdf.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -277,9 +346,13 @@
         private System.Windows.Forms.ToolStripLabel toolStripLabelPage;
         private System.Windows.Forms.ToolStripLabel toolStripLabelPer;
         private System.Windows.Forms.ToolStripLabel toolStripLabelPages;
-        private System.Windows.Forms.OpenFileDialog openFileDialog;
+        private System.Windows.Forms.ToolStripLabel toolStripLabelSourceStatus;
+        private System.Windows.Forms.TableLayoutPanel sourceErrorBar;
+        private System.Windows.Forms.Label labelSourceError;
+        private System.Windows.Forms.LinkLabel linkLabelSourceErrorDetails;
+        private System.Windows.Forms.Button buttonSourceErrorClose;
         public PdfiumViewer.PdfViewer pdfViewer;
-        public System.Windows.Forms.ToolStripButton toolStripButtonOpen;
+        public System.Windows.Forms.ToolStripButton toolStripButtonBrowse;
         private System.Windows.Forms.ContextMenuStrip contextMenuStripPdf;
         private System.Windows.Forms.ToolStripMenuItem clearMarkersToolStripMenuItem;
         public System.Windows.Forms.ToolStripButton toolStripButtonNextPage;

@@ -258,6 +258,15 @@
   <data name="FormMain.openToolStripMenuItem.Text" xml:space="preserve">
     <value>開く(&amp;O)...</value>
   </data>
+  <data name="Main.OpenLeftPdf" xml:space="preserve">
+    <value>左側のPDFを開く</value>
+  </data>
+  <data name="Main.OpenRightPdf" xml:space="preserve">
+    <value>右側のPDFを開く</value>
+  </data>
+  <data name="Main.OpenLocalFilesOnly" xml:space="preserve">
+    <value>ローカルのPDFを2つ選択してください。URLを開く場合は、パネルのアドレス欄に入力してEnterを押します。</value>
+  </data>
   <data name="FormMain.optionsToolStripMenuItem.Text" xml:space="preserve">
     <value>オプション(&amp;O)...</value>
   </data>
@@ -616,11 +625,11 @@ N／Pは左右いずれかのPDF表示にキーボードフォーカスがある
   <data name="PdfPanel.toolStripButtonNextPage.ToolTipText" xml:space="preserve">
     <value>次のページ</value>
   </data>
-  <data name="PdfPanel.toolStripButtonOpen.Text" xml:space="preserve">
-    <value>開く</value>
+  <data name="PdfPanel.toolStripButtonBrowse.Text" xml:space="preserve">
+    <value>参照...</value>
   </data>
-  <data name="PdfPanel.toolStripButtonOpen.ToolTipText" xml:space="preserve">
-    <value>PDFファイルを開く</value>
+  <data name="PdfPanel.toolStripButtonBrowse.ToolTipText" xml:space="preserve">
+    <value>ローカルのPDFファイルを選択します。</value>
   </data>
   <data name="PdfPanel.toolStripButtonPrevPage.ToolTipText" xml:space="preserve">
     <value>前のページ</value>
@@ -705,5 +714,47 @@ N／Pは左右いずれかのPDF表示にキーボードフォーカスがある
   </data>
   <data name="Panel.ExternalLinkDestination" xml:space="preserve">
     <value>宛先</value>
+  </data>
+  <data name="Panel.SourceHint" xml:space="preserve">
+    <value>PDFのパスまたはHTTP/HTTPSのURLを入力してEnterを押します。Ctrl+Lでアドレス欄を選択。Escで入力を戻すか読み込みを中止します。</value>
+  </data>
+  <data name="Panel.OpenFailed" xml:space="preserve">
+    <value>PDFを開けませんでした:
+{0}
+
+{1}</value>
+  </data>
+  <data name="Panel.OpenTimedOut" xml:space="preserve">
+    <value>読み込みがタイムアウトしました。</value>
+  </data>
+  <data name="PdfPanel.toolStripTextBoxFile.AccessibleName" xml:space="preserve">
+    <value>PDFのパスまたはURL</value>
+  </data>
+  <data name="Panel.Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="Panel.LoadFailed" xml:space="preserve">
+    <value>PDFを読み込めませんでした。</value>
+  </data>
+  <data name="Panel.LoadFailedPrevious" xml:space="preserve">
+    <value>PDFを読み込めませんでした。前のPDFを表示中です。</value>
+  </data>
+  <data name="Panel.ErrorDetails" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Panel.CloseError" xml:space="preserve">
+    <value>エラー通知を閉じる</value>
+  </data>
+  <data name="Panel.UrlPressEnter" xml:space="preserve">
+    <value>EnterでURLを読み込み</value>
+  </data>
+  <data name="Panel.LocalFileOnly" xml:space="preserve">
+    <value>参照はローカルファイル専用です。URLをアドレス欄に設定しました。Enterで読み込めます。</value>
+  </data>
+  <data name="Panel.BrowseTitle" xml:space="preserve">
+    <value>ローカルPDFを参照</value>
+  </data>
+  <data name="Panel.PdfFilter" xml:space="preserve">
+    <value>PDFファイル (*.pdf)</value>
   </data>
 </root>

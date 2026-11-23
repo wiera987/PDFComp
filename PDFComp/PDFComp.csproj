@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -117,6 +117,9 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="PdfPanel.History.cs" />
+    <Compile Include="PdfPanel.Sources.cs" />
+    <Compile Include="LocalPdfDialog.cs" />
+    <Compile Include="PdfSource.cs" />
     <Compile Include="PdfPanel.Designer.cs">
       <DependentUpon>PdfPanel.cs</DependentUpon>
     </Compile>

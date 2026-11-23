@@ -139,16 +139,21 @@ namespace PDFComp
             UpdateJumpShortcutToolTips();
         }
 
-        public void OpenFiles(String[] files)
+        public async Task OpenFilesAsync(String[] files)
         {
-            PagePairClearAll();
-
-            pdfPanel1.OpenFile(files[0]);
-            pdfPanel2.OpenFile(files[1]);
+            await Task.WhenAll(
+                pdfPanel1.OpenFileAsync(files[0]),
+                pdfPanel2.OpenFileAsync(files[1]));
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
+            if (keyData == (Keys.Control | Keys.L))
+            {
+                ActivePdfPanel.FocusAddress();
+                return true;
+            }
+
             bool next = keyData == Keys.F8 || keyData == Keys.N;
             bool previous = keyData == (Keys.Shift | Keys.F8) || keyData == Keys.P;
             if (next || previous)
@@ -517,10 +522,49 @@ namespace PDFComp
             pdfPanel2.pdfViewer.Renderer.BoundsRotationFallback = fallback;
         }
 
-        private void OpenToolStripMenuItem_Click(object sender, EventArgs e)
+        private PdfPanel ActivePdfPanel => Tag as string == "pdfPanel2" ? pdfPanel2 : pdfPanel1;
+
+        private async void OpenToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            pdfPanel1.toolStripButtonOpen.PerformClick();
-            pdfPanel2.toolStripButtonOpen.PerformClick();
+            string leftPath;
+            string rightPath;
+
+            // Collect the paths first and open the left PDF alone if the right picker returns no file.
+            try
+            {
+                leftPath = SelectPdfForOpen(pdfPanel1, UiLanguages.Text("Main.OpenLeftPdf", "Open PDF for the left pane"));
+                if (leftPath == null)
+                {
+                    return;
+                }
+
+                rightPath = SelectPdfForOpen(pdfPanel2, UiLanguages.Text("Main.OpenRightPdf", "Open PDF for the right pane"));
+                if (rightPath == null)
+                {
+                    await pdfPanel1.OpenFileAsync(leftPath);
+                    return;
+                }
+            }
+            catch (COMException ex)
+            {
+                MessageBox.Show(this, ex.Message, UiLanguages.Text("Common.Error", "Error"),
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            await OpenFilesAsync(new[] { leftPath, rightPath });
+        }
+
+        private string SelectPdfForOpen(PdfPanel panel, string title)
+        {
+            var selection = panel.SelectLocalPdf(title);
+            if (selection.Address != null)
+            {
+                MessageBox.Show(this, UiLanguages.Text("Main.OpenLocalFilesOnly",
+                    "Select two local PDFs. To open a URL, enter it in a pane's address field and press Enter."),
+                    title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            return selection.FileName;
         }
 
         private void usageToolStripMenuItem_Click(object sender, EventArgs e)

@@ -258,6 +258,15 @@
   <data name="FormMain.openToolStripMenuItem.Text" xml:space="preserve">
     <value>Ö&amp;ffnen...</value>
   </data>
+  <data name="Main.OpenLeftPdf" xml:space="preserve">
+    <value>PDF für die linke Ansicht öffnen</value>
+  </data>
+  <data name="Main.OpenRightPdf" xml:space="preserve">
+    <value>PDF für die rechte Ansicht öffnen</value>
+  </data>
+  <data name="Main.OpenLocalFilesOnly" xml:space="preserve">
+    <value>Wählen Sie zwei lokale PDFs aus. Geben Sie eine URL in die Adresszeile einer Ansicht ein und drücken Sie die Eingabetaste.</value>
+  </data>
   <data name="FormMain.optionsToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Optionen...</value>
   </data>
@@ -615,11 +624,11 @@ Die Drehung betrifft nur den Vergleichsbereich.</value>
   <data name="PdfPanel.toolStripButtonNextPage.ToolTipText" xml:space="preserve">
     <value>Nächste Seite</value>
   </data>
-  <data name="PdfPanel.toolStripButtonOpen.Text" xml:space="preserve">
-    <value>Öffnen</value>
+  <data name="PdfPanel.toolStripButtonBrowse.Text" xml:space="preserve">
+    <value>Durchsuchen...</value>
   </data>
-  <data name="PdfPanel.toolStripButtonOpen.ToolTipText" xml:space="preserve">
-    <value>PDF-Datei öffnen</value>
+  <data name="PdfPanel.toolStripButtonBrowse.ToolTipText" xml:space="preserve">
+    <value>Eine lokale PDF-Datei auswählen.</value>
   </data>
   <data name="PdfPanel.toolStripButtonPrevPage.ToolTipText" xml:space="preserve">
     <value>Vorherige Seite</value>
@@ -704,5 +713,47 @@ Klicken Sie nur auf „OK“, wenn Sie der Website vertrauen.</value>
   </data>
   <data name="Panel.ExternalLinkDestination" xml:space="preserve">
     <value>Ziel</value>
+  </data>
+  <data name="Panel.SourceHint" xml:space="preserve">
+    <value>PDF-Pfad oder HTTP/HTTPS-URL eingeben und Eingabe drücken. Strg+L wählt die Adresse aus. Esc stellt sie wieder her oder bricht das Laden ab.</value>
+  </data>
+  <data name="Panel.OpenFailed" xml:space="preserve">
+    <value>Die PDF-Datei konnte nicht geöffnet werden:
+{0}
+
+{1}</value>
+  </data>
+  <data name="Panel.OpenTimedOut" xml:space="preserve">
+    <value>Zeitüberschreitung beim Laden.</value>
+  </data>
+  <data name="PdfPanel.toolStripTextBoxFile.AccessibleName" xml:space="preserve">
+    <value>PDF-Pfad oder URL</value>
+  </data>
+  <data name="Panel.Loading" xml:space="preserve">
+    <value>Wird geladen...</value>
+  </data>
+  <data name="Panel.LoadFailed" xml:space="preserve">
+    <value>Die PDF-Datei konnte nicht geladen werden.</value>
+  </data>
+  <data name="Panel.LoadFailedPrevious" xml:space="preserve">
+    <value>Die PDF-Datei konnte nicht geladen werden. Die vorherige PDF wird weiterhin angezeigt.</value>
+  </data>
+  <data name="Panel.ErrorDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Panel.CloseError" xml:space="preserve">
+    <value>Fehlermeldung schließen</value>
+  </data>
+  <data name="Panel.UrlPressEnter" xml:space="preserve">
+    <value>URL mit Eingabe laden</value>
+  </data>
+  <data name="Panel.LocalFileOnly" xml:space="preserve">
+    <value>Durchsuchen wählt lokale Dateien aus. Die URL steht jetzt in der Adresszeile. Mit Eingabe laden.</value>
+  </data>
+  <data name="Panel.BrowseTitle" xml:space="preserve">
+    <value>Lokale PDF auswählen</value>
+  </data>
+  <data name="Panel.PdfFilter" xml:space="preserve">
+    <value>PDF-Dateien (*.pdf)</value>
   </data>
 </root>

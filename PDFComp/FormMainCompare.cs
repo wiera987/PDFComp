@@ -277,6 +277,7 @@ namespace PDFComp
 
                 // Mark this execution complete after both displays and page pairs are updated.
                 completed = true;
+                RecordRecentComparison();
 
                 // If there is a difference on either page.
                 bool found_diff = (index1.Count > 0) || (index2.Count > 0);

@@ -258,6 +258,15 @@
   <data name="FormMain.openToolStripMenuItem.Text" xml:space="preserve">
     <value>Ö&amp;ffnen...</value>
   </data>
+  <data name="FormMain.recentFilesPlaceholder.Text" xml:space="preserve">
+    <value>Zuletzt verwendete Dateien</value>
+  </data>
+  <data name="FormMain.deleteRecentComparisonMenuItem.Text" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Main.DeleteRecentComparisonFailed" xml:space="preserve">
+    <value>Das Dateipaar konnte nicht aus dem Verlauf entfernt werden.</value>
+  </data>
   <data name="Main.OpenLeftPdf" xml:space="preserve">
     <value>PDF für die linke Ansicht öffnen</value>
   </data>

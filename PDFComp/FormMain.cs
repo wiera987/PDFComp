@@ -48,6 +48,7 @@ namespace PDFComp
         public FormMain()
         {
             InitializeComponent();
+            InitializeRecentComparisons();
             defaultDiffTypeItems = toolStripComboBoxDiffType.Items.Cast<object>().ToArray();
             defaultJumpTexts = new[] { toolStripButtonPrevDiff.Text, toolStripButtonNextDiff.Text,
                 previousDifferenceToolStripMenuItem.Text, nextDifferenceToolStripMenuItem.Text };
@@ -141,9 +142,17 @@ namespace PDFComp
 
         public async Task OpenFilesAsync(String[] files)
         {
-            await Task.WhenAll(
-                pdfPanel1.OpenFileAsync(files[0]),
-                pdfPanel2.OpenFileAsync(files[1]));
+            var documents = await Task.WhenAll(
+                pdfPanel1.TryOpenFileAsync(files[0]),
+                pdfPanel2.TryOpenFileAsync(files[1]));
+
+            // Record the pair only after both requested files are displayed.
+            if (documents[0] != null && documents[1] != null &&
+                ReferenceEquals(pdfPanel1.pdfViewer.Document, documents[0]) &&
+                ReferenceEquals(pdfPanel2.pdfViewer.Document, documents[1]))
+            {
+                RecordRecentComparison();
+            }
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

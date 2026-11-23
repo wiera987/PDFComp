@@ -774,16 +774,18 @@ namespace PDFComp
             }
         }
 
+        public Task OpenFileAsync(string source) => TryOpenFileAsync(source);
+
         /// <summary>
-        /// Prepares a PDF without discarding the current document or unconfirmed edits.
-        /// Only the latest request on this panel may commit its result.
+        /// Returns the document committed by this request. A failed or superseded load returns null.
+        /// Preserve the displayed document and address edits while preparing the new PDF.
         /// </summary>
-        public async Task OpenFileAsync(string source)
+        internal async Task<PdfDocument> TryOpenFileAsync(string source)
         {
             source = PdfSource.NormalizeSource(source);
             if (IsDisposed || Disposing || string.IsNullOrEmpty(source))
             {
-                return;
+                return null;
             }
 
             var (cancellation, editVersion) = BeginFileOpen(source);
@@ -797,16 +799,18 @@ namespace PDFComp
                 cancellation.Token.ThrowIfCancellationRequested();
                 if (!IsCurrentFileOpen(cancellation))
                 {
-                    return;
+                    return null;
                 }
 
                 ShowDocument(pendingDocument, source, opened.DocumentUri, editVersion == _sourceEditVersion);
                 pendingDocument = null; // The viewer now owns the document.
                 _sourceState = SourceState.Idle;
+                return opened.Document;
             }
             catch (Exception ex) when (IsFileOpenFailure(ex, cancellation))
             {
                 ReportFileOpenFailure(source, cancellation, ex);
+                return null;
             }
             finally
             {

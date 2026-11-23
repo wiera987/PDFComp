@@ -258,6 +258,15 @@
   <data name="FormMain.openToolStripMenuItem.Text" xml:space="preserve">
     <value>開く(&amp;O)...</value>
   </data>
+  <data name="FormMain.recentFilesPlaceholder.Text" xml:space="preserve">
+    <value>最近のファイル</value>
+  </data>
+  <data name="FormMain.deleteRecentComparisonMenuItem.Text" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Main.DeleteRecentComparisonFailed" xml:space="preserve">
+    <value>比較履歴の組を削除できませんでした。</value>
+  </data>
   <data name="Main.OpenLeftPdf" xml:space="preserve">
     <value>左側のPDFを開く</value>
   </data>

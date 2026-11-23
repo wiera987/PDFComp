@@ -14,6 +14,9 @@ namespace PDFComp
 
     public partial class PdfPanel
     {
+        // Use the displayed PDF's full path or original URL so it can be opened again.
+        internal string OpenedPdfAddress => _documentUri?.IsFile == true ? _documentUri.LocalPath : _openedSource;
+
         private (CancellationTokenSource Cancellation, int EditVersion) BeginFileOpen(string source)
         {
             var previous = _openCancellation;

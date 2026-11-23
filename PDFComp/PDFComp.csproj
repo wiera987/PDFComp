@@ -98,6 +98,7 @@
     <Compile Include="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormMainRecentComparisons.cs" />
     <Compile Include="FormMainCompare.cs" />
     <Compile Include="FormOptions.cs">
       <SubType>Form</SubType>
@@ -125,6 +126,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RecentComparisonHistory.cs" />
     <Compile Include="Settings.cs" />
     <Compile Include="ToolStripTrackBar.cs">
       <SubType>Component</SubType>

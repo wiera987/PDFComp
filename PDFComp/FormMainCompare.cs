@@ -235,17 +235,15 @@ namespace PDFComp
 
                 stopwatch.Start();
 
-                diff_match_patch dmp;
+                diff_match_patch dmp = new diff_match_patch { Diff_Timeout = 3.0f };
                 List<Diff> diffs;
 
                 switch (diffType)
                 {
                     case 0:     // Google Diff - Character
-                        dmp = new diff_match_patch();
                         diffs = dmp.diff_main(textData1.Text, textData2.Text);
                         break;
                     case 1:     // Google Diff - Semantic
-                        dmp = new diff_match_patch();
                         diffs = dmp.diff_main(textData1.Text, textData2.Text);
                         dmp.diff_cleanupSemantic(diffs);
                         break;
@@ -306,7 +304,7 @@ namespace PDFComp
         /// <param name="textData2"></param>
         private void CompareStyle(List<Diff> diffs, PageTextList textData1, PageTextList textData2)
         {
-            if (diffs.Count == 0)
+            if (styleFlags == PdfTextStyleFlags.None || diffs.Count == 0)
             {
                 return;
             }

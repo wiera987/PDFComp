@@ -262,10 +262,10 @@
     <value>Zuletzt verwendete Dateien</value>
   </data>
   <data name="FormMain.deleteRecentComparisonMenuItem.Text" xml:space="preserve">
-    <value>Löschen</value>
+    <value>Aus dem Verlauf entfernen</value>
   </data>
   <data name="Main.DeleteRecentComparisonFailed" xml:space="preserve">
-    <value>Das Dateipaar konnte nicht aus dem Verlauf entfernt werden.</value>
+    <value>Dieser Eintrag konnte nicht aus dem Verlauf entfernt werden.</value>
   </data>
   <data name="Main.OpenLeftPdf" xml:space="preserve">
     <value>PDF für die linke Ansicht öffnen</value>
@@ -637,7 +637,7 @@ Die Drehung betrifft nur den Vergleichsbereich.</value>
     <value>Durchsuchen...</value>
   </data>
   <data name="PdfPanel.toolStripButtonBrowse.ToolTipText" xml:space="preserve">
-    <value>Eine lokale PDF-Datei auswählen.</value>
+    <value>Eine PDF-Datei auswählen.</value>
   </data>
   <data name="PdfPanel.toolStripButtonPrevPage.ToolTipText" xml:space="preserve">
     <value>Vorherige Seite</value>
@@ -713,18 +713,18 @@ Geben Sie das Passwort ein, um es zu öffnen.</value>
     <value>Abbrechen</value>
   </data>
   <data name="Panel.ConfirmExternalLink" xml:space="preserve">
-    <value>Windows öffnet das folgende Ziel. Vertrauen Sie diesem Ziel?
-Klicken Sie nur auf „OK“, wenn Sie dem Ziel vertrauen.</value>
+    <value>Windows öffnet den folgenden Link. Vertrauen Sie diesem Link?
+Klicken Sie nur auf „OK“, wenn Sie ihm vertrauen.</value>
   </data>
   <data name="Panel.ConfirmExternalWebsite" xml:space="preserve">
     <value>Windows öffnet die folgende Website. Vertrauen Sie dieser Website?
 Klicken Sie nur auf „OK“, wenn Sie der Website vertrauen.</value>
   </data>
   <data name="Panel.ExternalLinkDestination" xml:space="preserve">
-    <value>Ziel</value>
+    <value>Linkziel</value>
   </data>
-  <data name="Panel.SourceHint" xml:space="preserve">
-    <value>PDF-Pfad oder HTTP/HTTPS-URL eingeben und Eingabe drücken. Strg+L wählt die Adresse aus. Esc stellt sie wieder her oder bricht das Laden ab.</value>
+  <data name="Panel.SourcePlaceholder" xml:space="preserve">
+    <value>PDF-Pfad oder URL eingeben</value>
   </data>
   <data name="Panel.OpenFailed" xml:space="preserve">
     <value>Die PDF-Datei konnte nicht geöffnet werden:
@@ -753,14 +753,8 @@ Klicken Sie nur auf „OK“, wenn Sie der Website vertrauen.</value>
   <data name="Panel.CloseError" xml:space="preserve">
     <value>Fehlermeldung schließen</value>
   </data>
-  <data name="Panel.UrlPressEnter" xml:space="preserve">
-    <value>URL mit Eingabe laden</value>
-  </data>
-  <data name="Panel.LocalFileOnly" xml:space="preserve">
-    <value>Durchsuchen wählt lokale Dateien aus. Die URL steht jetzt in der Adresszeile. Mit Eingabe laden.</value>
-  </data>
   <data name="Panel.BrowseTitle" xml:space="preserve">
-    <value>Lokale PDF auswählen</value>
+    <value>PDF-Datei auswählen</value>
   </data>
   <data name="Panel.PdfFilter" xml:space="preserve">
     <value>PDF-Dateien (*.pdf)</value>

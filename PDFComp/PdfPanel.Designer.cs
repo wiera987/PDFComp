@@ -90,7 +90,7 @@
             this.toolStripButtonBrowse.Name = "toolStripButtonBrowse";
             this.toolStripButtonBrowse.Size = new System.Drawing.Size(40, 22);
             this.toolStripButtonBrowse.Text = "Browse...";
-            this.toolStripButtonBrowse.ToolTipText = "Select a local PDF file.";
+            this.toolStripButtonBrowse.ToolTipText = "Select a PDF file.";
             this.toolStripButtonBrowse.Click += new System.EventHandler(this.ToolStripButtonBrowse_Click);
             // 
             // toolStripTextBoxFile

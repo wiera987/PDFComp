@@ -24,7 +24,7 @@ namespace PDFComp
         private PdfPoint _contextMenuPosition;
         private PdfSearchManager _searchManager;
         private Uri _documentUri;
-        private enum SourceState { Idle, Loading, Failed, LocalFileOnly }
+        private enum SourceState { Idle, Loading, Failed }
         private string _openedSource;
         private string _lastLocalFile;
         private string _sourceError;
@@ -299,6 +299,7 @@ namespace PDFComp
             InitializeComponent();
             InitializeViewHistory();
             toolStripTextBoxFile.AutoSize = false;
+            toolStripTextBoxFile.TextBox.HandleCreated += (sender, args) => RefreshSourcePlaceholder();
             toolStrip1.Layout += ToolStrip1_Layout;
             toolStrip1.PerformLayout();
             this.MouseWheel += PdfPanel_MouseWheel;
@@ -315,6 +316,7 @@ namespace PDFComp
             UiLanguages.Bind(this, () =>
             {
                 RefreshSourceUi();
+                RefreshSourcePlaceholder();
             }, contextMenuStripPdf);
             Disposed += (sender, args) =>
             {
@@ -720,8 +722,8 @@ namespace PDFComp
         }
 
         /// <summary>
-        /// Always selects a local file, independently of the edited or displayed address.
-        /// A URL entered in the picker is returned to the address bar for Enter to confirm.
+        /// Opens the selected PDF file or the URL entered in the picker.
+        /// Loads a URL in the same way as pressing Enter in the address bar.
         /// </summary>
         public async Task BrowseFileAsync()
         {
@@ -730,11 +732,8 @@ namespace PDFComp
                 var selection = SelectLocalPdf();
                 if (selection.Address != null)
                 {
-                    CancelFileOpen(false);
-                    SetSourceText(selection.Address);
-                    _sourceState = SourceState.LocalFileOnly;
-                    RefreshSourceUi();
                     FocusAddress();
+                    await OpenFileAsync(selection.Address);
                 }
                 else if (selection.FileName != null)
                 {
@@ -894,9 +893,9 @@ namespace PDFComp
                     "Windows will open the following site. Do you trust this site?" + Environment.NewLine +
                     "Click OK only if you trust it.")
                 : UiLanguages.Text("Panel.ConfirmExternalLink",
-                    "Windows will open the following destination. Do you trust it?" + Environment.NewLine +
+                    "Windows will open the following link. Do you trust this link?" + Environment.NewLine +
                     "Click OK only if you trust it.");
-            string destination = UiLanguages.Text("Panel.ExternalLinkDestination", "Destination");
+            string destination = UiLanguages.Text("Panel.ExternalLinkDestination", "Link target");
             string prompt = message + Environment.NewLine + Environment.NewLine + destination + Environment.NewLine + target;
             if (MessageBox.Show(this, prompt, "PDFComp",
                 MessageBoxButtons.OKCancel, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.OK)

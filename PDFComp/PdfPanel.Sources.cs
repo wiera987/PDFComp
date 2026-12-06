@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.IO;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -145,14 +146,28 @@ namespace PDFComp
             RefreshSourceUi();
         }
 
+        private const uint EmSetCueBanner = 0x1501;
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        private static extern IntPtr SendMessageW(IntPtr window, uint message, IntPtr wParam, string lParam);
+
+        /// <summary>
+        /// Sets the localized prompt for the empty address field, including while it has focus.
+        /// </summary>
+        private void RefreshSourcePlaceholder()
+        {
+            var addressBox = toolStripTextBoxFile.TextBox;
+            if (addressBox.IsHandleCreated)
+            {
+                string prompt = UiLanguages.Text("Panel.SourcePlaceholder", "Enter a PDF path or URL");
+                SendMessageW(addressBox.Handle, EmSetCueBanner, new IntPtr(1), prompt);
+            }
+        }
+
         private void RefreshSourceUi()
         {
-            // Localize the address field's help and identify the source of the displayed PDF.
             toolStripTextBoxFile.AccessibleName = UiLanguages.Text("PdfPanel.toolStripTextBoxFile.AccessibleName", "PDF path or URL");
-            string hint = UiLanguages.Text("Panel.SourceHint",
-                "Enter a PDF path or HTTP/HTTPS URL and press Enter. Ctrl+L selects the address. Esc restores it or cancels loading.");
-            toolStripTextBoxFile.ToolTipText = string.IsNullOrEmpty(_openedSource)
-                ? hint : _openedSource + Environment.NewLine + hint;
+            toolStripTextBoxFile.ToolTipText = _openedSource ?? string.Empty;
 
             // Keep failures below the address so their message cannot reduce its input width.
             labelSourceError.Text = pdfViewer.Document == null
@@ -162,18 +177,11 @@ namespace PDFComp
             buttonSourceErrorClose.AccessibleName = UiLanguages.Text("Panel.CloseError", "Close error notification");
             sourceErrorBar.Visible = _sourceState == SourceState.Failed && !_sourceErrorDismissed;
 
-            // Use the toolbar for loading status and for the Enter prompt when Browse returns a URL.
-            toolStripLabelSourceStatus.Visible = _sourceState == SourceState.Loading || _sourceState == SourceState.LocalFileOnly;
+            toolStripLabelSourceStatus.Visible = _sourceState == SourceState.Loading;
             if (_sourceState == SourceState.Loading)
             {
                 toolStripLabelSourceStatus.Text = UiLanguages.Text("Panel.Loading", "Loading...");
                 toolStripLabelSourceStatus.ToolTipText = toolStripLabelSourceStatus.Text;
-            }
-            else if (_sourceState == SourceState.LocalFileOnly)
-            {
-                toolStripLabelSourceStatus.Text = UiLanguages.Text("Panel.UrlPressEnter", "Press Enter to load URL");
-                toolStripLabelSourceStatus.ToolTipText = UiLanguages.Text("Panel.LocalFileOnly",
-                    "Browse selects local files. The URL is now in the address bar; press Enter to load it.");
             }
         }
 

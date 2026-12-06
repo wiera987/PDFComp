@@ -11,6 +11,8 @@ namespace PDFComp
     /// </summary>
     internal static class LocalPdfDialog
     {
+        private const uint FosSupportStreamableItems = 0x80000000;
+
         internal static (string FileName, string Address) Show(IWin32Window owner, string lastLocalFile, string title = null)
         {
             var dialog = (IFileDialog)Activator.CreateInstance(Type.GetTypeFromCLSID(
@@ -20,8 +22,9 @@ namespace PDFComp
             try
             {
                 // Require an existing file and keep shortcuts as files, rather than opening their targets.
-                dialog.SetOptions(0x8 | 0x40 | 0x800 | 0x1000 | 0x100000);
-                dialog.SetTitle(title ?? UiLanguages.Text("Panel.BrowseTitle", "Select a local PDF"));
+                // Skip the Shell's download so the caller can open the original URL.
+                dialog.SetOptions(0x8 | 0x40 | 0x800 | 0x1000 | 0x100000 | FosSupportStreamableItems);
+                dialog.SetTitle(title ?? UiLanguages.Text("Panel.BrowseTitle", "Select a PDF file"));
                 dialog.SetFileTypes(2, new[]
                 {
                     new FilterSpec { Name = UiLanguages.Text("Panel.PdfFilter", "PDF files (*.pdf)"), Pattern = "*.pdf" },

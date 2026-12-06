@@ -132,7 +132,7 @@ namespace PDFComp
                 return;
             }
 
-            MessageBox.Show(this, UiLanguages.Text("Main.DeleteRecentComparisonFailed", "The recent file pair could not be removed."),
+            MessageBox.Show(this, UiLanguages.Text("Main.DeleteRecentComparisonFailed", "Could not remove this entry from history."),
                 UiLanguages.Text("Common.Error", "Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
@@ -143,7 +143,7 @@ namespace PDFComp
             internal RecentComparisonMenuItem(EventHandler deleteClick)
             {
                 // A hidden child leaves the history row as a command until the submenu is requested.
-                deleteItem = new ToolStripMenuItem("Delete") { Name = "deleteRecentComparisonMenuItem", Available = false };
+                deleteItem = new ToolStripMenuItem("Remove from history") { Name = "deleteRecentComparisonMenuItem", Available = false };
                 deleteItem.Click += deleteClick;
                 DropDownItems.Add(deleteItem);
                 ((ToolStripDropDownMenu)DropDown).ShowImageMargin = false;

@@ -262,10 +262,10 @@
     <value>最近のファイル</value>
   </data>
   <data name="FormMain.deleteRecentComparisonMenuItem.Text" xml:space="preserve">
-    <value>削除</value>
+    <value>履歴から削除</value>
   </data>
   <data name="Main.DeleteRecentComparisonFailed" xml:space="preserve">
-    <value>比較履歴の組を削除できませんでした。</value>
+    <value>この項目を履歴から削除できませんでした。</value>
   </data>
   <data name="Main.OpenLeftPdf" xml:space="preserve">
     <value>左側のPDFを開く</value>
@@ -638,7 +638,7 @@ N／Pは左右いずれかのPDF表示にキーボードフォーカスがある
     <value>参照...</value>
   </data>
   <data name="PdfPanel.toolStripButtonBrowse.ToolTipText" xml:space="preserve">
-    <value>ローカルのPDFファイルを選択します。</value>
+    <value>PDFファイルを選択します。</value>
   </data>
   <data name="PdfPanel.toolStripButtonPrevPage.ToolTipText" xml:space="preserve">
     <value>前のページ</value>
@@ -714,18 +714,18 @@ N／Pは左右いずれかのPDF表示にキーボードフォーカスがある
     <value>キャンセル</value>
   </data>
   <data name="Panel.ConfirmExternalLink" xml:space="preserve">
-    <value>Windowsで次の宛先を開きます。信頼できますか？
-宛先を信頼できる場合にだけ［OK］を押してください。</value>
+    <value>Windowsで次のリンクを開きます。信頼できますか？
+リンク先を信頼できる場合にだけ［OK］を押してください。</value>
   </data>
   <data name="Panel.ConfirmExternalWebsite" xml:space="preserve">
     <value>Windowsで次のサイトを開きます。信頼できますか？
 リンク先のサイトが信頼できる場合にだけ［OK］を押してください。</value>
   </data>
   <data name="Panel.ExternalLinkDestination" xml:space="preserve">
-    <value>宛先</value>
+    <value>リンク先</value>
   </data>
-  <data name="Panel.SourceHint" xml:space="preserve">
-    <value>PDFのパスまたはHTTP/HTTPSのURLを入力してEnterを押します。Ctrl+Lでアドレス欄を選択。Escで入力を戻すか読み込みを中止します。</value>
+  <data name="Panel.SourcePlaceholder" xml:space="preserve">
+    <value>PDFのパスやURLを入力してください</value>
   </data>
   <data name="Panel.OpenFailed" xml:space="preserve">
     <value>PDFを開けませんでした:
@@ -754,14 +754,8 @@ N／Pは左右いずれかのPDF表示にキーボードフォーカスがある
   <data name="Panel.CloseError" xml:space="preserve">
     <value>エラー通知を閉じる</value>
   </data>
-  <data name="Panel.UrlPressEnter" xml:space="preserve">
-    <value>EnterでURLを読み込み</value>
-  </data>
-  <data name="Panel.LocalFileOnly" xml:space="preserve">
-    <value>参照はローカルファイル専用です。URLをアドレス欄に設定しました。Enterで読み込めます。</value>
-  </data>
   <data name="Panel.BrowseTitle" xml:space="preserve">
-    <value>ローカルPDFを参照</value>
+    <value>PDFファイルを選択</value>
   </data>
   <data name="Panel.PdfFilter" xml:space="preserve">
     <value>PDFファイル (*.pdf)</value>

@@ -38,7 +38,9 @@ namespace PDFComp
 
             string fullPath = Path.GetFullPath(uri != null && uri.IsFile ? uri.LocalPath : source);
             var fileUri = new Uri(fullPath);
-            return (PdfDocument.Load(owner, fullPath), new Uri(fileUri.AbsoluteUri));
+            var document = PdfDocument.Load(owner, fullPath, PdfAutoActions.Disabled);
+            var documentUri = new Uri(fileUri.AbsoluteUri);
+            return (document, documentUri);
         }
 
         internal static string NormalizeSource(string source)
@@ -69,7 +71,9 @@ namespace PDFComp
                         await input.CopyToAsync(memory, 81920, cancellationToken);
                         cancellationToken.ThrowIfCancellationRequested();
                         memory.Position = 0;
-                        return (PdfDocument.Load(owner, memory), response.RequestMessage.RequestUri);
+                        var document = PdfDocument.Load(owner, memory, PdfAutoActions.Disabled);
+                        Uri documentUri = response.RequestMessage.RequestUri;
+                        return (document, documentUri);
                     }
                     catch
                     {

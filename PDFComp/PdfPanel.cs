@@ -488,7 +488,7 @@ namespace PDFComp
                 {
                     // Extract a range of CompareBounds.
                     var text = pdfViewer.Document.GetPdfText(page);
-                    var pageText = string.Empty;
+                    var pageText = new StringBuilder();
                     var compBounds = pdfViewer.Renderer.GetCompareBounds(page);
                     if (compBounds.IsEmpty)
                     {
@@ -514,14 +514,14 @@ namespace PDFComp
                         // If the entire charRect is included in the compBounds, extract the character.
                         if (IsIncludedEntire(compBounds, charRect))
                         {
-                            pageText += text[i];
+                            pageText.Append(text[i]);
                             pagePos[count] = i;
                             count++;
                         }
 
                     }
                     //Console.WriteLine("GetPageTextData = {0}", pageText);
-                    return new PageTextData(page, pageText, pagePos);
+                    return new PageTextData(page, pageText.ToString(), pagePos);
                 }
             }
 

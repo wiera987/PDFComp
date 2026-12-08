@@ -50,11 +50,13 @@ namespace PDFComp
 
         private static bool IsFileOpenFailure(Exception error, CancellationTokenSource cancellation)
         {
-            return cancellation.IsCancellationRequested ||
+            bool isFailure = cancellation.IsCancellationRequested ||
                 error is IOException || error is UnauthorizedAccessException ||
                 error is ArgumentException || error is NotSupportedException ||
                 error is HttpRequestException || error is OperationCanceledException ||
+                error is DllNotFoundException || error is EntryPointNotFoundException ||
                 error is PdfException || error is Win32Exception || error is OutOfMemoryException;
+            return isFailure;
         }
 
         private void ReportFileOpenFailure(string source, CancellationTokenSource cancellation, Exception error)

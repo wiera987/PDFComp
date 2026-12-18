@@ -116,7 +116,7 @@
             this.helpToolStripMenuItem});
             this.menuStrip.Location = new System.Drawing.Point(0, 0);
             this.menuStrip.Name = "menuStrip";
-            this.menuStrip.Size = new System.Drawing.Size(1192, 24);
+            this.menuStrip.Size = new System.Drawing.Size(1190, 24);
             this.menuStrip.TabIndex = 0;
             this.menuStrip.Text = "menuStrip1";
             // 
@@ -132,15 +132,15 @@
             // openToolStripMenuItem
             // 
             this.openToolStripMenuItem.Name = "openToolStripMenuItem";
-            this.openToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.openToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
+            this.openToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.openToolStripMenuItem.Text = "&Open...";
-            this.openToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O;
             this.openToolStripMenuItem.Click += new System.EventHandler(this.OpenToolStripMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.exitToolStripMenuItem.Text = "E&xit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.ExitToolStripMenuItem_Click);
             // 
@@ -360,14 +360,12 @@
             // 
             // panelBoth
             // 
-            this.panelBoth.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.panelBoth.Controls.Add(this.pdfPanel2);
             this.panelBoth.Controls.Add(this.pdfPanel1);
-            this.panelBoth.Location = new System.Drawing.Point(0, 60);
+            this.panelBoth.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelBoth.Location = new System.Drawing.Point(0, 57);
             this.panelBoth.Name = "panelBoth";
-            this.panelBoth.Size = new System.Drawing.Size(1192, 713);
+            this.panelBoth.Size = new System.Drawing.Size(1190, 658);
             this.panelBoth.TabIndex = 2;
             this.panelBoth.SizeChanged += new System.EventHandler(this.Panel1_SizeChanged);
             // 
@@ -376,9 +374,9 @@
             this.pdfPanel2.AllowDrop = true;
             this.pdfPanel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pdfPanel2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.pdfPanel2.Location = new System.Drawing.Point(617, 0);
+            this.pdfPanel2.Location = new System.Drawing.Point(615, 0);
             this.pdfPanel2.Name = "pdfPanel2";
-            this.pdfPanel2.Size = new System.Drawing.Size(575, 713);
+            this.pdfPanel2.Size = new System.Drawing.Size(575, 658);
             this.pdfPanel2.TabIndex = 2;
             // 
             // pdfPanel1
@@ -388,7 +386,7 @@
             this.pdfPanel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.pdfPanel1.Location = new System.Drawing.Point(0, 0);
             this.pdfPanel1.Name = "pdfPanel1";
-            this.pdfPanel1.Size = new System.Drawing.Size(512, 713);
+            this.pdfPanel1.Size = new System.Drawing.Size(512, 658);
             this.pdfPanel1.TabIndex = 1;
             // 
             // timerButton
@@ -398,6 +396,7 @@
             // toolStrip2
             // 
             this.toolStrip2.AutoSize = false;
+            this.toolStrip2.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.toolStrip2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripButtonBookmarks,
             this.toolStripButtonPrevPages,
@@ -433,7 +432,7 @@
             this.toolStripButtonFitOnePage});
             this.toolStrip2.Location = new System.Drawing.Point(0, 24);
             this.toolStrip2.Name = "toolStrip2";
-            this.toolStrip2.Size = new System.Drawing.Size(1192, 33);
+            this.toolStrip2.Size = new System.Drawing.Size(1190, 33);
             this.toolStrip2.TabIndex = 23;
             this.toolStrip2.Text = "toolStrip2";
             // 
@@ -441,7 +440,6 @@
             // 
             this.toolStripButtonBookmarks.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonBookmarks.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonBookmarks.Image")));
-            this.toolStripButtonBookmarks.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonBookmarks.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonBookmarks.Name = "toolStripButtonBookmarks";
             this.toolStripButtonBookmarks.Size = new System.Drawing.Size(28, 30);
@@ -455,7 +453,6 @@
             this.toolStripButtonPrevPages.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonPrevPages.Font = new System.Drawing.Font("Yu Gothic UI", 9F);
             this.toolStripButtonPrevPages.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPrevPages.Image")));
-            this.toolStripButtonPrevPages.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonPrevPages.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPrevPages.Name = "toolStripButtonPrevPages";
             this.toolStripButtonPrevPages.Size = new System.Drawing.Size(28, 30);
@@ -468,7 +465,6 @@
             this.toolStripButtonNextPages.BackColor = System.Drawing.SystemColors.Control;
             this.toolStripButtonNextPages.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonNextPages.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonNextPages.Image")));
-            this.toolStripButtonNextPages.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonNextPages.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonNextPages.Name = "toolStripButtonNextPages";
             this.toolStripButtonNextPages.Size = new System.Drawing.Size(28, 30);
@@ -526,9 +522,8 @@
             // 
             // toolStripSeparator4
             // 
-            this.toolStripSeparator4.AutoSize = false;
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(32, 33);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(6, 33);
             // 
             // toolStripSplitButtonCompare
             // 
@@ -571,11 +566,10 @@
             // 
             // toolStripLabelResult
             // 
-            this.toolStripLabelResult.AutoSize = false;
             this.toolStripLabelResult.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.toolStripLabelResult.Font = new System.Drawing.Font("Yu Gothic UI", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripLabelResult.Name = "toolStripLabelResult";
-            this.toolStripLabelResult.Size = new System.Drawing.Size(26, 10);
+            this.toolStripLabelResult.Size = new System.Drawing.Size(17, 30);
             this.toolStripLabelResult.Text = "0.0";
             this.toolStripLabelResult.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
@@ -583,7 +577,6 @@
             // 
             this.toolStripButtonPrevDiff.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonPrevDiff.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPrevDiff.Image")));
-            this.toolStripButtonPrevDiff.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonPrevDiff.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPrevDiff.Name = "toolStripButtonPrevDiff";
             this.toolStripButtonPrevDiff.Size = new System.Drawing.Size(28, 30);
@@ -594,7 +587,6 @@
             // 
             this.toolStripButtonNextDiff.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonNextDiff.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonNextDiff.Image")));
-            this.toolStripButtonNextDiff.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonNextDiff.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonNextDiff.Name = "toolStripButtonNextDiff";
             this.toolStripButtonNextDiff.Size = new System.Drawing.Size(28, 30);
@@ -651,9 +643,8 @@
             // 
             // toolStripLabel2
             // 
-            this.toolStripLabel2.AutoSize = false;
             this.toolStripLabel2.Name = "toolStripLabel2";
-            this.toolStripLabel2.Size = new System.Drawing.Size(16, 30);
+            this.toolStripLabel2.Size = new System.Drawing.Size(13, 30);
             this.toolStripLabel2.Text = "  ";
             // 
             // toolStripComboBoxDiffType
@@ -680,7 +671,6 @@
             this.toolStripButtonHandmode.BackColor = System.Drawing.SystemColors.Control;
             this.toolStripButtonHandmode.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonHandmode.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonHandmode.Image")));
-            this.toolStripButtonHandmode.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonHandmode.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonHandmode.Name = "toolStripButtonHandmode";
             this.toolStripButtonHandmode.Size = new System.Drawing.Size(28, 30);
@@ -691,7 +681,6 @@
             // 
             this.toolStripButtonTextmode.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonTextmode.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonTextmode.Image")));
-            this.toolStripButtonTextmode.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonTextmode.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonTextmode.Name = "toolStripButtonTextmode";
             this.toolStripButtonTextmode.Size = new System.Drawing.Size(28, 30);
@@ -702,7 +691,6 @@
             // 
             this.toolStripButtonBoundsmode.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonBoundsmode.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonBoundsmode.Image")));
-            this.toolStripButtonBoundsmode.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonBoundsmode.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonBoundsmode.Name = "toolStripButtonBoundsmode";
             this.toolStripButtonBoundsmode.Size = new System.Drawing.Size(28, 30);
@@ -719,7 +707,6 @@
             // 
             this.toolStripButtonRotateAnticlockwise.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonRotateAnticlockwise.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonRotateAnticlockwise.Image")));
-            this.toolStripButtonRotateAnticlockwise.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonRotateAnticlockwise.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonRotateAnticlockwise.Name = "toolStripButtonRotateAnticlockwise";
             this.toolStripButtonRotateAnticlockwise.Size = new System.Drawing.Size(28, 30);
@@ -730,7 +717,6 @@
             // 
             this.toolStripButtonRotateClockwise.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonRotateClockwise.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonRotateClockwise.Image")));
-            this.toolStripButtonRotateClockwise.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonRotateClockwise.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonRotateClockwise.Name = "toolStripButtonRotateClockwise";
             this.toolStripButtonRotateClockwise.Size = new System.Drawing.Size(28, 30);
@@ -742,7 +728,6 @@
             this.toolStripButtonZoomIn.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.toolStripButtonZoomIn.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonZoomIn.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonZoomIn.Image")));
-            this.toolStripButtonZoomIn.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonZoomIn.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonZoomIn.Name = "toolStripButtonZoomIn";
             this.toolStripButtonZoomIn.Size = new System.Drawing.Size(28, 30);
@@ -759,7 +744,7 @@
             this.toolStripTrackBarZoom.Maximum = 30;
             this.toolStripTrackBarZoom.Minimum = -30;
             this.toolStripTrackBarZoom.Name = "toolStripTrackBarZoom";
-            this.toolStripTrackBarZoom.Size = new System.Drawing.Size(176, 45);
+            this.toolStripTrackBarZoom.Size = new System.Drawing.Size(176, 22);
             this.toolStripTrackBarZoom.SmallChange = 1;
             this.toolStripTrackBarZoom.Text = "Zoom slider";
             this.toolStripTrackBarZoom.TickFrequency = 30;
@@ -777,7 +762,6 @@
             this.toolStripButtonZoomOut.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.toolStripButtonZoomOut.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonZoomOut.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonZoomOut.Image")));
-            this.toolStripButtonZoomOut.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonZoomOut.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonZoomOut.Name = "toolStripButtonZoomOut";
             this.toolStripButtonZoomOut.Size = new System.Drawing.Size(28, 30);
@@ -789,17 +773,15 @@
             // toolStripLabelZoom
             // 
             this.toolStripLabelZoom.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
-            this.toolStripLabelZoom.AutoSize = false;
             this.toolStripLabelZoom.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStripLabelZoom.Name = "toolStripLabelZoom";
-            this.toolStripLabelZoom.Size = new System.Drawing.Size(51, 30);
+            this.toolStripLabelZoom.Size = new System.Drawing.Size(42, 30);
             this.toolStripLabelZoom.Text = "100 %";
             // 
             // toolStripButtonFitWidth
             // 
             this.toolStripButtonFitWidth.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonFitWidth.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonFitWidth.Image")));
-            this.toolStripButtonFitWidth.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonFitWidth.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonFitWidth.Name = "toolStripButtonFitWidth";
             this.toolStripButtonFitWidth.Size = new System.Drawing.Size(28, 30);
@@ -810,10 +792,9 @@
             // 
             this.toolStripButtonFitOnePage.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonFitOnePage.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonFitOnePage.Image")));
-            this.toolStripButtonFitOnePage.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonFitOnePage.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonFitOnePage.Name = "toolStripButtonFitOnePage";
-            this.toolStripButtonFitOnePage.Size = new System.Drawing.Size(28, 28);
+            this.toolStripButtonFitOnePage.Size = new System.Drawing.Size(28, 30);
             this.toolStripButtonFitOnePage.Text = "Fit One Page";
             this.toolStripButtonFitOnePage.Click += new System.EventHandler(this.toolStripButtonFitOnePage_Click);
             // 
@@ -825,9 +806,10 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1192, 773);
-            this.Controls.Add(this.toolStrip2);
+            this.AutoSize = true;
+            this.ClientSize = new System.Drawing.Size(1190, 715);
             this.Controls.Add(this.panelBoth);
+            this.Controls.Add(this.toolStrip2);
             this.Controls.Add(this.menuStrip);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.KeyPreview = true;

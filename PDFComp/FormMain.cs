@@ -26,6 +26,8 @@ namespace PDFComp
         private bool updatingLanguage;
         private readonly object[] defaultDiffTypeItems;
         private readonly string[] defaultJumpTexts;
+        private Font[] mainToolStripFonts;
+        private int mainToolStripFontDpi;
         readonly Double ZoomInScale = 0.1;      // zoom : 10%..26%..80%..100%..200%..400%...900%  
         readonly Double ZoomOutScale = 0.01;    // scale:    -2%, -3%, -5%, +10%, +20%, +50%
         FormFind formFind = null;
@@ -54,10 +56,6 @@ namespace PDFComp
                 previousDifferenceToolStripMenuItem.Text, nextDifferenceToolStripMenuItem.Text };
             toolStripSplitButtonCompare.Text = bookmarkToolStripMenuItem.Text;
             toolStripComboBoxDiffType.SelectedIndex = 0;
-            // Designer settings are not reflected in TrackBar.AutoSize.
-            toolStripTrackBarZoom.Height = 22;
-            toolStripTrackBarZoom.TrackBar.AutoSize = toolStripTrackBarZoom.AutoSize;
-
             pdfPanel1.toolStripButtonNextPage.ToolTipText = "Next Page / Ctrl + RIGHT_ARROW";
             pdfPanel1.toolStripButtonPrevPage.ToolTipText = "Prev Page / Ctrl + LEFT_ARROW";
             pdfPanel2.toolStripButtonNextPage.ToolTipText = "Next Page / Alt + RIGHT_ARROW";
@@ -89,6 +87,119 @@ namespace PDFComp
             outputDebugLogToolStripMenuItem.Visible = true;
 #endif
             UiLanguages.Bind(this, RefreshLanguage);
+            Disposed += (sender, e) => DisposeMainToolStripFonts();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            ScaleMainToolStrip();
+            base.OnLoad(e);
+        }
+
+        protected override void OnDpiChanged(DpiChangedEventArgs e)
+        {
+            base.OnDpiChanged(e);
+
+            // Apply the toolbar sizes after WinForms finishes scaling the window and its controls.
+            BeginInvoke((MethodInvoker)ScaleMainToolStrip);
+        }
+
+        // Rebuild fixed toolbar sizes from the 96-DPI designer values on each monitor.
+        private void ScaleMainToolStrip()
+        {
+            Size Scale(int width, int height)
+            {
+                return new Size(LogicalToDeviceUnits(width), LogicalToDeviceUnits(height));
+            }
+
+            SuspendLayout();
+            toolStrip2.SuspendLayout();
+            try
+            {
+                toolStrip2.Height = LogicalToDeviceUnits(33);
+                toolStrip2.Padding = new Padding(0, 0, LogicalToDeviceUnits(1), 0);
+                ScaleMainToolStripFonts();
+                Size imageSize = Scale(24, 24);
+                bool imageSizeChanged = toolStrip2.ImageScalingSize != imageSize;
+                toolStrip2.ImageScalingSize = imageSize;
+                Padding itemMargin = new Padding(0, LogicalToDeviceUnits(1), 0, LogicalToDeviceUnits(2));
+                foreach (ToolStripItem item in toolStrip2.Items)
+                {
+                    if (!(item is ToolStripSeparator) && item != toolStripComboBoxDiffType)
+                    {
+                        item.Margin = itemMargin;
+                    }
+
+                    // Refresh cached button layouts that still use the previous image size.
+                    if (imageSizeChanged && item.Image != null && item.ImageScaling == ToolStripItemImageScaling.SizeToFit)
+                    {
+                        item.ImageScaling = ToolStripItemImageScaling.None;
+                        item.ImageScaling = ToolStripItemImageScaling.SizeToFit;
+                    }
+                }
+
+                toolStripButtonPanel1Prev.Size = toolStripButtonPanel1Next.Size =
+                    toolStripButtonPanel2Prev.Size = toolStripButtonPanel2Next.Size = Scale(18, 30);
+                toolStripButtonJumpScopeDiff.Size = toolStripButtonJumpScopePage.Size =
+                    toolStripButtonStaticMarker.Size = toolStripButtonBlinkMarker.Size = Scale(23, 30);
+                toolStripSplitButtonCompare.DropDownButtonWidth = LogicalToDeviceUnits(11);
+                toolStripSeparator5.Size = toolStripSeparator6.Size = Scale(32, 33);
+                toolStripLabel1.Size = Scale(24, 30);
+                toolStripComboBoxDiffType.Margin = new Padding(LogicalToDeviceUnits(1), 0, LogicalToDeviceUnits(1), 0);
+                toolStripComboBoxDiffType.Size = Scale(140, 23);
+                toolStripTrackBarZoom.Size = Scale(176, 22);
+            }
+            finally
+            {
+                toolStrip2.ResumeLayout();
+                ResumeLayout();
+            }
+        }
+
+        // Recreate the toolbar fonts in device pixels so text measurement follows the current DPI.
+        private void ScaleMainToolStripFonts()
+        {
+            if (mainToolStripFontDpi == DeviceDpi)
+            {
+                return;
+            }
+
+            Font ScaleFont(Font font, int pixelsAt96Dpi)
+            {
+                return new Font(font.FontFamily, LogicalToDeviceUnits(pixelsAt96Dpi), font.Style,
+                    GraphicsUnit.Pixel, font.GdiCharSet, font.GdiVerticalFont);
+            }
+
+            var fonts = new[]
+            {
+                ScaleFont(toolStrip2.Font, 12),
+                ScaleFont(toolStripSplitButtonCompare.Font, 12),
+                ScaleFont(toolStripLabelResult.Font, 9),
+                ScaleFont(toolStripLabelZoom.Font, 12)
+            };
+
+            toolStrip2.ResetFont();
+            toolStripSplitButtonCompare.ResetFont();
+            toolStripLabelResult.ResetFont();
+            toolStripLabelZoom.ResetFont();
+            toolStrip2.Font = fonts[0];
+            toolStripSplitButtonCompare.Font = fonts[1];
+            toolStripLabelResult.Font = fonts[2];
+            toolStripLabelZoom.Font = fonts[3];
+            DisposeMainToolStripFonts();
+            mainToolStripFonts = fonts;
+            mainToolStripFontDpi = DeviceDpi;
+        }
+
+        private void DisposeMainToolStripFonts()
+        {
+            if (mainToolStripFonts != null)
+            {
+                foreach (Font font in mainToolStripFonts)
+                {
+                    font.Dispose();
+                }
+            }
         }
 
         private void RefreshLanguage()

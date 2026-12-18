@@ -14,9 +14,9 @@ namespace PDFComp
         [STAThread]
         static void Main()
         {
-            UiLanguages.Initialize();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            UiLanguages.Initialize();
             try {
                 Application.Run(new FormMain());
             }

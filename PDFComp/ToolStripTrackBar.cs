@@ -14,7 +14,7 @@ public class ToolStripTrackBar : ToolStripControlHost
      /// <summary>
     /// コンストラクタ
     /// </summary>
-    public ToolStripTrackBar() : base(new TrackBar())
+    public ToolStripTrackBar() : base(new TrackBar { AutoSize = false })
     {
     }
 

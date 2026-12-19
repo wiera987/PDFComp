@@ -26,6 +26,8 @@ namespace PDFComp
         private bool updatingLanguage;
         private readonly object[] defaultDiffTypeItems;
         private readonly string[] defaultJumpTexts;
+        private readonly (ToolStripButton Button, Image Preview, Image Original)[] compactToolbarButtons;
+        private Bitmap[] compactToolbarImages;
         private Font[] mainToolStripFonts;
         private int mainToolStripFontDpi;
         readonly Double ZoomInScale = 0.1;      // zoom : 10%..26%..80%..100%..200%..400%...900%  
@@ -50,6 +52,11 @@ namespace PDFComp
         public FormMain()
         {
             InitializeComponent();
+            compactToolbarButtons = new[] { toolStripButtonPanel1Prev, toolStripButtonPanel1Next,
+                toolStripButtonPanel2Prev, toolStripButtonPanel2Next,
+                toolStripButtonJumpScopeDiff, toolStripButtonJumpScopePage, toolStripButtonStaticMarker, toolStripButtonBlinkMarker }
+                .Select(button => (button, button.Image,
+                    (Image)Properties.Resources.ResourceManager.GetObject(button.Name + "OriginalImage"))).ToArray();
             InitializeRecentComparisons();
             defaultDiffTypeItems = toolStripComboBoxDiffType.Items.Cast<object>().ToArray();
             defaultJumpTexts = new[] { toolStripButtonPrevDiff.Text, toolStripButtonNextDiff.Text,
@@ -87,7 +94,11 @@ namespace PDFComp
             outputDebugLogToolStripMenuItem.Visible = true;
 #endif
             UiLanguages.Bind(this, RefreshLanguage);
-            Disposed += (sender, e) => DisposeMainToolStripFonts();
+            Disposed += (sender, e) =>
+            {
+                DisposeMainToolStripFonts();
+                DisposeCompactToolbarImages();
+            };
         }
 
         protected override void OnLoad(EventArgs e)
@@ -122,6 +133,7 @@ namespace PDFComp
                 Size imageSize = Scale(24, 24);
                 bool imageSizeChanged = toolStrip2.ImageScalingSize != imageSize;
                 toolStrip2.ImageScalingSize = imageSize;
+                ScaleCompactToolbarImages(Scale(16, 16));
                 Padding itemMargin = new Padding(0, LogicalToDeviceUnits(1), 0, LogicalToDeviceUnits(2));
                 foreach (ToolStripItem item in toolStrip2.Items)
                 {
@@ -153,6 +165,54 @@ namespace PDFComp
             {
                 toolStrip2.ResumeLayout();
                 ResumeLayout();
+            }
+        }
+
+        // Render the original compact icons with the same ToolStrip renderer used at 100%.
+        private void ScaleCompactToolbarImages(Size size)
+        {
+            if (compactToolbarImages != null && compactToolbarImages[0].Size == size)
+            {
+                return;
+            }
+
+            Bitmap[] images = new Bitmap[compactToolbarButtons.Length];
+            using (var renderingItem = new ToolStripButton())
+            {
+                Rectangle bounds = new Rectangle(Point.Empty, size);
+                for (int i = 0; i < compactToolbarButtons.Length; i++)
+                {
+                    var (button, preview, original) = compactToolbarButtons[i];
+                    if (preview.Size == size)
+                    {
+                        images[i] = new Bitmap(preview);
+                    }
+                    else
+                    {
+                        images[i] = new Bitmap(size.Width, size.Height);
+                        using (Graphics graphics = Graphics.FromImage(images[i]))
+                        {
+                            toolStrip2.Renderer.DrawItemImage(
+                                new ToolStripItemImageRenderEventArgs(graphics, renderingItem, original, bounds));
+                        }
+                    }
+
+                    button.Image = images[i];
+                }
+            }
+
+            DisposeCompactToolbarImages();
+            compactToolbarImages = images;
+        }
+
+        private void DisposeCompactToolbarImages()
+        {
+            if (compactToolbarImages != null)
+            {
+                foreach (Bitmap image in compactToolbarImages)
+                {
+                    image.Dispose();
+                }
             }
         }
 

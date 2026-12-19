@@ -301,6 +301,14 @@ namespace PDFComp
             toolStripTextBoxFile.AutoSize = false;
             toolStripTextBoxFile.TextBox.HandleCreated += (sender, args) => RefreshSourcePlaceholder();
             toolStrip1.Layout += ToolStrip1_Layout;
+            toolStripTextBoxPageInput.TextBox.DpiChangedAfterParent += (sender, e) =>
+            {
+                if (toolStripTextBoxPageInput.Available)
+                {
+                    UpdatePageInputWidth();
+                    toolStrip1.PerformLayout();
+                }
+            };
             toolStrip1.PerformLayout();
             this.MouseWheel += PdfPanel_MouseWheel;
 
@@ -1171,10 +1179,20 @@ namespace PDFComp
             timerPageData.Enabled = false;
         }
 
+        // Size the editor for the full page count using the current font and DPI.
+        private void UpdatePageInputWidth()
+        {
+            int pageCount = pdfViewer.Document?.PageCount ?? 1;
+            string digits = new string('8', pageCount.ToString(CultureInfo.InvariantCulture).Length);
+            TextBox editor = toolStripTextBoxPageInput.TextBox;
+            int width = TextRenderer.MeasureText(digits, editor.Font).Width + editor.LogicalToDeviceUnits(8);
+            toolStripTextBoxPageInput.Size = new Size(width, toolStripTextBoxPageInput.Height);
+        }
+
         private void toolStripLabelPage_Click(object sender, EventArgs e)
         {
             // Switch Label to TextBox.
-            toolStripTextBoxPageInput.Size = toolStripLabelPage.Size;
+            UpdatePageInputWidth();
             toolStripLabelPage.Visible = false;
 
             if (pdfViewer.Document != null)

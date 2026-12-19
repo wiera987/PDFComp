@@ -477,6 +477,7 @@
             this.toolStripButtonPanel1Prev.AutoSize = false;
             this.toolStripButtonPanel1Prev.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonPanel1Prev.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPanel1Prev.Image")));
+            this.toolStripButtonPanel1Prev.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonPanel1Prev.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPanel1Prev.Name = "toolStripButtonPanel1Prev";
             this.toolStripButtonPanel1Prev.Size = new System.Drawing.Size(18, 30);
@@ -489,6 +490,7 @@
             this.toolStripButtonPanel1Next.AutoSize = false;
             this.toolStripButtonPanel1Next.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonPanel1Next.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPanel1Next.Image")));
+            this.toolStripButtonPanel1Next.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonPanel1Next.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPanel1Next.Name = "toolStripButtonPanel1Next";
             this.toolStripButtonPanel1Next.Size = new System.Drawing.Size(18, 30);
@@ -501,6 +503,7 @@
             this.toolStripButtonPanel2Prev.AutoSize = false;
             this.toolStripButtonPanel2Prev.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonPanel2Prev.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPanel2Prev.Image")));
+            this.toolStripButtonPanel2Prev.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonPanel2Prev.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPanel2Prev.Name = "toolStripButtonPanel2Prev";
             this.toolStripButtonPanel2Prev.Size = new System.Drawing.Size(18, 30);
@@ -513,6 +516,7 @@
             this.toolStripButtonPanel2Next.AutoSize = false;
             this.toolStripButtonPanel2Next.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonPanel2Next.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPanel2Next.Image")));
+            this.toolStripButtonPanel2Next.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonPanel2Next.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPanel2Next.Name = "toolStripButtonPanel2Next";
             this.toolStripButtonPanel2Next.Size = new System.Drawing.Size(18, 30);
@@ -599,6 +603,7 @@
             this.toolStripButtonJumpScopeDiff.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonJumpScopeDiff.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonJumpScopeDiff.Image")));
             this.toolStripButtonJumpScopeDiff.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
+            this.toolStripButtonJumpScopeDiff.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonJumpScopeDiff.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonJumpScopeDiff.Name = "toolStripButtonJumpScopeDiff";
             this.toolStripButtonJumpScopeDiff.Size = new System.Drawing.Size(23, 30);
@@ -611,6 +616,7 @@
             this.toolStripButtonJumpScopePage.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonJumpScopePage.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonJumpScopePage.Image")));
             this.toolStripButtonJumpScopePage.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
+            this.toolStripButtonJumpScopePage.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonJumpScopePage.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonJumpScopePage.Name = "toolStripButtonJumpScopePage";
             this.toolStripButtonJumpScopePage.Size = new System.Drawing.Size(23, 30);
@@ -623,6 +629,7 @@
             this.toolStripButtonStaticMarker.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonStaticMarker.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonStaticMarker.Image")));
             this.toolStripButtonStaticMarker.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
+            this.toolStripButtonStaticMarker.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonStaticMarker.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonStaticMarker.Name = "toolStripButtonStaticMarker";
             this.toolStripButtonStaticMarker.Size = new System.Drawing.Size(23, 30);
@@ -635,6 +642,7 @@
             this.toolStripButtonBlinkMarker.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.toolStripButtonBlinkMarker.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonBlinkMarker.Image")));
             this.toolStripButtonBlinkMarker.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
+            this.toolStripButtonBlinkMarker.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripButtonBlinkMarker.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonBlinkMarker.Name = "toolStripButtonBlinkMarker";
             this.toolStripButtonBlinkMarker.Size = new System.Drawing.Size(23, 30);

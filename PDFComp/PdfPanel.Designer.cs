@@ -33,6 +33,7 @@
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.toolStripButtonBrowse = new System.Windows.Forms.ToolStripButton();
             this.toolStripTextBoxFile = new System.Windows.Forms.ToolStripTextBox();
+            this.toolStripLabelSourceStatus = new System.Windows.Forms.ToolStripLabel();
             this.toolStripButtonNextPage = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonPrevPage = new System.Windows.Forms.ToolStripButton();
             this.toolStripLabelPages = new System.Windows.Forms.ToolStripLabel();
@@ -42,7 +43,6 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripButtonHistoryForward = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonHistoryBack = new System.Windows.Forms.ToolStripButton();
-            this.toolStripLabelSourceStatus = new System.Windows.Forms.ToolStripLabel();
             this.sourceErrorBar = new System.Windows.Forms.TableLayoutPanel();
             this.labelSourceError = new System.Windows.Forms.Label();
             this.linkLabelSourceErrorDetails = new System.Windows.Forms.LinkLabel();
@@ -62,6 +62,7 @@
             // 
             // toolStrip1
             // 
+            this.toolStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripButtonBrowse,
             this.toolStripTextBoxFile,
@@ -77,7 +78,7 @@
             this.toolStripButtonHistoryBack});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(600, 25);
+            this.toolStrip1.Size = new System.Drawing.Size(600, 27);
             this.toolStrip1.TabIndex = 0;
             this.toolStrip1.Text = "toolStrip1";
             // 
@@ -88,7 +89,7 @@
             this.toolStripButtonBrowse.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonBrowse.Image")));
             this.toolStripButtonBrowse.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonBrowse.Name = "toolStripButtonBrowse";
-            this.toolStripButtonBrowse.Size = new System.Drawing.Size(40, 22);
+            this.toolStripButtonBrowse.Size = new System.Drawing.Size(58, 24);
             this.toolStripButtonBrowse.Text = "Browse...";
             this.toolStripButtonBrowse.ToolTipText = "Select a PDF file.";
             this.toolStripButtonBrowse.Click += new System.EventHandler(this.ToolStripButtonBrowse_Click);
@@ -99,9 +100,15 @@
             this.toolStripTextBoxFile.Font = new System.Drawing.Font("Yu Gothic UI", 9F);
             this.toolStripTextBoxFile.Margin = new System.Windows.Forms.Padding(1, 0, 4, 0);
             this.toolStripTextBoxFile.Name = "toolStripTextBoxFile";
-            this.toolStripTextBoxFile.Size = new System.Drawing.Size(280, 25);
-            this.toolStripTextBoxFile.TextChanged += new System.EventHandler(this.ToolStripTextBoxFile_TextChanged);
+            this.toolStripTextBoxFile.Size = new System.Drawing.Size(280, 27);
             this.toolStripTextBoxFile.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ToolStripTextBoxFile_KeyDown);
+            this.toolStripTextBoxFile.TextChanged += new System.EventHandler(this.ToolStripTextBoxFile_TextChanged);
+            // 
+            // toolStripLabelSourceStatus
+            // 
+            this.toolStripLabelSourceStatus.Name = "toolStripLabelSourceStatus";
+            this.toolStripLabelSourceStatus.Size = new System.Drawing.Size(0, 24);
+            this.toolStripLabelSourceStatus.Visible = false;
             // 
             // toolStripButtonNextPage
             // 
@@ -110,7 +117,7 @@
             this.toolStripButtonNextPage.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonNextPage.Image")));
             this.toolStripButtonNextPage.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonNextPage.Name = "toolStripButtonNextPage";
-            this.toolStripButtonNextPage.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButtonNextPage.Size = new System.Drawing.Size(23, 24);
             this.toolStripButtonNextPage.Text = ">";
             this.toolStripButtonNextPage.ToolTipText = "Next Page";
             this.toolStripButtonNextPage.Click += new System.EventHandler(this.ToolStripButtonNextPage_Click);
@@ -122,7 +129,7 @@
             this.toolStripButtonPrevPage.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonPrevPage.Image")));
             this.toolStripButtonPrevPage.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonPrevPage.Name = "toolStripButtonPrevPage";
-            this.toolStripButtonPrevPage.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButtonPrevPage.Size = new System.Drawing.Size(23, 24);
             this.toolStripButtonPrevPage.Text = "<";
             this.toolStripButtonPrevPage.ToolTipText = "Prev Page";
             this.toolStripButtonPrevPage.Click += new System.EventHandler(this.ToolStripButtonPrevPage_Click);
@@ -131,23 +138,22 @@
             // 
             this.toolStripLabelPages.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.toolStripLabelPages.Name = "toolStripLabelPages";
-            this.toolStripLabelPages.Size = new System.Drawing.Size(38, 22);
+            this.toolStripLabelPages.Size = new System.Drawing.Size(38, 24);
             this.toolStripLabelPages.Text = "Pages";
             // 
             // toolStripLabelPer
             // 
             this.toolStripLabelPer.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.toolStripLabelPer.Name = "toolStripLabelPer";
-            this.toolStripLabelPer.Size = new System.Drawing.Size(12, 22);
+            this.toolStripLabelPer.Size = new System.Drawing.Size(12, 24);
             this.toolStripLabelPer.Text = "/";
             this.toolStripLabelPer.Click += new System.EventHandler(this.toolStripLabelPage_Click);
             // 
             // toolStripLabelPage
             // 
             this.toolStripLabelPage.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
-            this.toolStripLabelPage.AutoSize = false;
             this.toolStripLabelPage.Name = "toolStripLabelPage";
-            this.toolStripLabelPage.Size = new System.Drawing.Size(33, 22);
+            this.toolStripLabelPage.Size = new System.Drawing.Size(33, 24);
             this.toolStripLabelPage.Text = "page";
             this.toolStripLabelPage.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.toolStripLabelPage.Click += new System.EventHandler(this.toolStripLabelPage_Click);
@@ -157,7 +163,7 @@
             this.toolStripTextBoxPageInput.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.toolStripTextBoxPageInput.Font = new System.Drawing.Font("Yu Gothic UI", 9F);
             this.toolStripTextBoxPageInput.Name = "toolStripTextBoxPageInput";
-            this.toolStripTextBoxPageInput.Size = new System.Drawing.Size(50, 25);
+            this.toolStripTextBoxPageInput.Size = new System.Drawing.Size(50, 27);
             this.toolStripTextBoxPageInput.TextBoxTextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.toolStripTextBoxPageInput.Visible = false;
             this.toolStripTextBoxPageInput.Leave += new System.EventHandler(this.toolStripTextBoxPageInput_Leave);
@@ -167,7 +173,7 @@
             // 
             this.toolStripSeparator1.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 25);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 27);
             // 
             // toolStripButtonHistoryForward
             // 
@@ -176,7 +182,8 @@
             this.toolStripButtonHistoryForward.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonHistoryForward.Image")));
             this.toolStripButtonHistoryForward.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonHistoryForward.Name = "toolStripButtonHistoryForward";
-            this.toolStripButtonHistoryForward.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButtonHistoryForward.Overflow = System.Windows.Forms.ToolStripItemOverflow.Never;
+            this.toolStripButtonHistoryForward.Size = new System.Drawing.Size(24, 24);
             this.toolStripButtonHistoryForward.Text = "HistoryForward";
             this.toolStripButtonHistoryForward.ToolTipText = "Forward in View History";
             // 
@@ -187,64 +194,65 @@
             this.toolStripButtonHistoryBack.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButtonHistoryBack.Image")));
             this.toolStripButtonHistoryBack.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButtonHistoryBack.Name = "toolStripButtonHistoryBack";
-            this.toolStripButtonHistoryBack.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButtonHistoryBack.Overflow = System.Windows.Forms.ToolStripItemOverflow.Never;
+            this.toolStripButtonHistoryBack.Size = new System.Drawing.Size(24, 24);
             this.toolStripButtonHistoryBack.Text = "HistoryBack";
             this.toolStripButtonHistoryBack.ToolTipText = "Back in View History";
-            //
-            // toolStripLabelSourceStatus
-            //
-            this.toolStripLabelSourceStatus.Name = "toolStripLabelSourceStatus";
-            this.toolStripLabelSourceStatus.Visible = false;
-            //
+            // 
             // sourceErrorBar
-            //
+            // 
             this.sourceErrorBar.AutoSize = true;
             this.sourceErrorBar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.sourceErrorBar.BackColor = System.Drawing.SystemColors.Info;
             this.sourceErrorBar.ColumnCount = 3;
             this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
-            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.sourceErrorBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.sourceErrorBar.Controls.Add(this.labelSourceError, 0, 0);
             this.sourceErrorBar.Controls.Add(this.linkLabelSourceErrorDetails, 1, 0);
             this.sourceErrorBar.Controls.Add(this.buttonSourceErrorClose, 2, 0);
             this.sourceErrorBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.sourceErrorBar.Location = new System.Drawing.Point(0, 25);
+            this.sourceErrorBar.Location = new System.Drawing.Point(0, 27);
             this.sourceErrorBar.Name = "sourceErrorBar";
             this.sourceErrorBar.Padding = new System.Windows.Forms.Padding(6, 3, 3, 3);
             this.sourceErrorBar.RowCount = 1;
-            this.sourceErrorBar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.sourceErrorBar.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.sourceErrorBar.Size = new System.Drawing.Size(600, 29);
             this.sourceErrorBar.TabIndex = 1;
             this.sourceErrorBar.Visible = false;
-            //
+            // 
             // labelSourceError
-            //
+            // 
             this.labelSourceError.AccessibleRole = System.Windows.Forms.AccessibleRole.Alert;
-            this.labelSourceError.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.labelSourceError.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.labelSourceError.AutoSize = true;
             this.labelSourceError.ForeColor = System.Drawing.SystemColors.InfoText;
+            this.labelSourceError.Location = new System.Drawing.Point(9, 8);
             this.labelSourceError.Name = "labelSourceError";
+            this.labelSourceError.Size = new System.Drawing.Size(512, 12);
             this.labelSourceError.TabIndex = 0;
             this.labelSourceError.Text = "Unable to load the PDF.";
             this.labelSourceError.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            //
+            // 
             // linkLabelSourceErrorDetails
-            //
+            // 
             this.linkLabelSourceErrorDetails.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.linkLabelSourceErrorDetails.AutoSize = true;
+            this.linkLabelSourceErrorDetails.Location = new System.Drawing.Point(527, 8);
             this.linkLabelSourceErrorDetails.Name = "linkLabelSourceErrorDetails";
+            this.linkLabelSourceErrorDetails.Size = new System.Drawing.Size(41, 12);
             this.linkLabelSourceErrorDetails.TabIndex = 1;
             this.linkLabelSourceErrorDetails.TabStop = true;
             this.linkLabelSourceErrorDetails.Text = "Details";
             this.linkLabelSourceErrorDetails.Click += new System.EventHandler(this.SourceErrorDetails_Click);
-            //
+            // 
             // buttonSourceErrorClose
-            //
+            // 
             this.buttonSourceErrorClose.AccessibleName = "Close error notification";
             this.buttonSourceErrorClose.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.buttonSourceErrorClose.FlatAppearance.BorderSize = 0;
             this.buttonSourceErrorClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonSourceErrorClose.Location = new System.Drawing.Point(574, 3);
             this.buttonSourceErrorClose.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             this.buttonSourceErrorClose.Name = "buttonSourceErrorClose";
             this.buttonSourceErrorClose.Size = new System.Drawing.Size(23, 23);
@@ -252,15 +260,15 @@
             this.buttonSourceErrorClose.Text = "×";
             this.buttonSourceErrorClose.UseVisualStyleBackColor = true;
             this.buttonSourceErrorClose.Click += new System.EventHandler(this.SourceErrorClose_Click);
-            //
+            // 
             // pdfViewer
-            //
+            // 
             this.pdfViewer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pdfViewer.Location = new System.Drawing.Point(0, 25);
+            this.pdfViewer.Location = new System.Drawing.Point(0, 56);
             this.pdfViewer.Name = "pdfViewer";
             this.pdfViewer.ShowBookmarks = false;
             this.pdfViewer.ShowToolbar = false;
-            this.pdfViewer.Size = new System.Drawing.Size(600, 590);
+            this.pdfViewer.Size = new System.Drawing.Size(600, 559);
             this.pdfViewer.TabIndex = 2;
             // 
             // contextMenuStripPdf

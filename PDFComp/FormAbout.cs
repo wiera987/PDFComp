@@ -15,6 +15,7 @@ namespace PDFComp
         public FormAbout()
         {
             InitializeComponent();
+            DpiDialogSize.Bind(this, fixedButtons: new[] { buttonOK });
 
             string appVersion = Application.ProductVersion;
             labelAoutVerNo.Text = appVersion;

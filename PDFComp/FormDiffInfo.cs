@@ -17,6 +17,7 @@ namespace PDFComp
         public FormDiffInfo()
         {
             InitializeComponent();
+            DpiDialogSize.Bind(this, keepUserSize: true, fitWorkingArea: true);
             richBackColor = Color.White;
             UiLanguages.Bind(this);
         }
@@ -58,11 +59,11 @@ namespace PDFComp
             richTextBoxInfo.Clear();
         }
 
-        private void FormDiffInfo_Resize(object sender, EventArgs e)
+        private void PanelHeader_SizeChanged(object sender, EventArgs e)
         {
-            pictureBoxRight.Width = richTextBoxInfo.Width / 2 - 5;
-            pictureBoxLeft.Width = richTextBoxInfo.Width / 2 - 5;
-            pictureBoxRight.Location = new Point(richTextBoxInfo.Width / 2 + 8, pictureBoxRight.Location.Y);
+            int halfWidth = panelHeader.Width / 2 - panelInfo.Padding.Horizontal / 2;
+            pictureBoxRight.Width = pictureBoxLeft.Width = Math.Max(0, halfWidth - LogicalToDeviceUnits(5));
+            pictureBoxRight.Left = halfWidth + LogicalToDeviceUnits(8);
         }
 
         private void FormDiffInfo_FormClosing(object sender, FormClosingEventArgs e)

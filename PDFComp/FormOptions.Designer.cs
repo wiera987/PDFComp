@@ -1,4 +1,4 @@
-namespace PDFComp
+﻿namespace PDFComp
 {
     partial class FormOptions
     {
@@ -55,6 +55,9 @@ namespace PDFComp
             this.chkCompareSquiggly = new System.Windows.Forms.CheckBox();
             this.chkCompareAnnotationColor = new System.Windows.Forms.CheckBox();
             this.tabPageWs = new System.Windows.Forms.TabPage();
+            this.labelJumpNavigation = new System.Windows.Forms.Label();
+            this.checkBoxSkipIntermediateBlankPageStops = new System.Windows.Forms.CheckBox();
+            this.labelSkipIntermediateBlankPageStopsHint = new System.Windows.Forms.Label();
             this.labelWsWarning = new System.Windows.Forms.Label();
             this.groupBoxIgnoreWsDetail = new System.Windows.Forms.GroupBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -65,9 +68,6 @@ namespace PDFComp
             this.checkBoxWsOthers = new System.Windows.Forms.CheckBox();
             this.label4 = new System.Windows.Forms.Label();
             this.checkBoxIgnoreWsOnly = new System.Windows.Forms.CheckBox();
-            this.labelJumpNavigation = new System.Windows.Forms.Label();
-            this.checkBoxSkipIntermediateBlankPageStops = new System.Windows.Forms.CheckBox();
-            this.labelSkipIntermediateBlankPageStopsHint = new System.Windows.Forms.Label();
             this.tabPageDisplay = new System.Windows.Forms.TabPage();
             this.comboBoxBoundsFallback = new System.Windows.Forms.ComboBox();
             this.label12 = new System.Windows.Forms.Label();
@@ -127,7 +127,7 @@ namespace PDFComp
             this.buttonOK.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonOK.Location = new System.Drawing.Point(374, 368);
             this.buttonOK.Name = "buttonOK";
-            this.buttonOK.Size = new System.Drawing.Size(75, 23);
+            this.buttonOK.Size = new System.Drawing.Size(75, 25);
             this.buttonOK.TabIndex = 5;
             this.buttonOK.Text = "OK";
             this.buttonOK.UseVisualStyleBackColor = true;
@@ -139,7 +139,7 @@ namespace PDFComp
             this.buttonCancel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonCancel.Location = new System.Drawing.Point(455, 368);
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(75, 23);
+            this.buttonCancel.Size = new System.Drawing.Size(75, 25);
             this.buttonCancel.TabIndex = 6;
             this.buttonCancel.Text = "Cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
@@ -364,13 +364,46 @@ namespace PDFComp
             this.tabPageWs.Controls.Add(this.groupBoxIgnoreWsDetail);
             this.tabPageWs.Controls.Add(this.label4);
             this.tabPageWs.Controls.Add(this.checkBoxIgnoreWsOnly);
-            this.tabPageWs.Location = new System.Drawing.Point(4, 22);
+            this.tabPageWs.Location = new System.Drawing.Point(4, 24);
             this.tabPageWs.Name = "tabPageWs";
             this.tabPageWs.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageWs.Size = new System.Drawing.Size(366, 333);
+            this.tabPageWs.Size = new System.Drawing.Size(366, 331);
             this.tabPageWs.TabIndex = 3;
             this.tabPageWs.Text = "tabWsBreaks";
             this.tabPageWs.UseVisualStyleBackColor = true;
+            // 
+            // labelJumpNavigation
+            // 
+            this.labelJumpNavigation.AutoSize = true;
+            this.labelJumpNavigation.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelJumpNavigation.Location = new System.Drawing.Point(6, 226);
+            this.labelJumpNavigation.Name = "labelJumpNavigation";
+            this.labelJumpNavigation.Size = new System.Drawing.Size(98, 15);
+            this.labelJumpNavigation.TabIndex = 18;
+            this.labelJumpNavigation.Text = "Difference Jumps";
+            // 
+            // checkBoxSkipIntermediateBlankPageStops
+            // 
+            this.checkBoxSkipIntermediateBlankPageStops.AutoSize = true;
+            this.checkBoxSkipIntermediateBlankPageStops.Checked = true;
+            this.checkBoxSkipIntermediateBlankPageStops.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBoxSkipIntermediateBlankPageStops.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxSkipIntermediateBlankPageStops.Location = new System.Drawing.Point(24, 247);
+            this.checkBoxSkipIntermediateBlankPageStops.Name = "checkBoxSkipIntermediateBlankPageStops";
+            this.checkBoxSkipIntermediateBlankPageStops.Size = new System.Drawing.Size(212, 19);
+            this.checkBoxSkipIntermediateBlankPageStops.TabIndex = 19;
+            this.checkBoxSkipIntermediateBlankPageStops.Text = "Skip intermediate blank-page stops";
+            this.checkBoxSkipIntermediateBlankPageStops.UseVisualStyleBackColor = true;
+            // 
+            // labelSkipIntermediateBlankPageStopsHint
+            // 
+            this.labelSkipIntermediateBlankPageStopsHint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelSkipIntermediateBlankPageStopsHint.Location = new System.Drawing.Point(43, 273);
+            this.labelSkipIntermediateBlankPageStopsHint.Name = "labelSkipIntermediateBlankPageStopsHint";
+            this.labelSkipIntermediateBlankPageStopsHint.Size = new System.Drawing.Size(310, 49);
+            this.labelSkipIntermediateBlankPageStopsHint.TabIndex = 20;
+            this.labelSkipIntermediateBlankPageStopsHint.Text = "Applies to difference jumps.\r\nPage-by-page navigation and comparison results\r\nsta" +
+    "y unchanged.";
             // 
             // labelWsWarning
             // 
@@ -498,38 +531,6 @@ namespace PDFComp
             this.checkBoxIgnoreWsOnly.Text = "Ignore whitespace-only differences";
             this.checkBoxIgnoreWsOnly.UseVisualStyleBackColor = true;
             this.checkBoxIgnoreWsOnly.CheckedChanged += new System.EventHandler(this.checkBoxIgnoreWsOnly_CheckedChanged);
-            //
-            // labelJumpNavigation
-            //
-            this.labelJumpNavigation.AutoSize = true;
-            this.labelJumpNavigation.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelJumpNavigation.Location = new System.Drawing.Point(6, 226);
-            this.labelJumpNavigation.Name = "labelJumpNavigation";
-            this.labelJumpNavigation.Size = new System.Drawing.Size(97, 15);
-            this.labelJumpNavigation.TabIndex = 18;
-            this.labelJumpNavigation.Text = "Difference Jumps";
-            //
-            // checkBoxSkipIntermediateBlankPageStops
-            //
-            this.checkBoxSkipIntermediateBlankPageStops.AutoSize = true;
-            this.checkBoxSkipIntermediateBlankPageStops.Checked = true;
-            this.checkBoxSkipIntermediateBlankPageStops.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.checkBoxSkipIntermediateBlankPageStops.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxSkipIntermediateBlankPageStops.Location = new System.Drawing.Point(24, 247);
-            this.checkBoxSkipIntermediateBlankPageStops.Name = "checkBoxSkipIntermediateBlankPageStops";
-            this.checkBoxSkipIntermediateBlankPageStops.Size = new System.Drawing.Size(222, 19);
-            this.checkBoxSkipIntermediateBlankPageStops.TabIndex = 19;
-            this.checkBoxSkipIntermediateBlankPageStops.Text = "Skip intermediate blank-page stops";
-            this.checkBoxSkipIntermediateBlankPageStops.UseVisualStyleBackColor = true;
-            //
-            // labelSkipIntermediateBlankPageStopsHint
-            //
-            this.labelSkipIntermediateBlankPageStopsHint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSkipIntermediateBlankPageStopsHint.Location = new System.Drawing.Point(43, 273);
-            this.labelSkipIntermediateBlankPageStopsHint.Name = "labelSkipIntermediateBlankPageStopsHint";
-            this.labelSkipIntermediateBlankPageStopsHint.Size = new System.Drawing.Size(310, 49);
-            this.labelSkipIntermediateBlankPageStopsHint.TabIndex = 20;
-            this.labelSkipIntermediateBlankPageStopsHint.Text = "Applies to difference jumps.\r\nPage-by-page navigation and comparison results\r\nstay unchanged.";
             // 
             // tabPageDisplay
             // 
@@ -540,10 +541,10 @@ namespace PDFComp
             this.tabPageDisplay.Controls.Add(this.trackBarBlinkingPeriod);
             this.tabPageDisplay.Controls.Add(this.checkBoxBlinkingDiffMarker);
             this.tabPageDisplay.Controls.Add(this.label2);
-            this.tabPageDisplay.Location = new System.Drawing.Point(4, 22);
+            this.tabPageDisplay.Location = new System.Drawing.Point(4, 24);
             this.tabPageDisplay.Name = "tabPageDisplay";
             this.tabPageDisplay.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageDisplay.Size = new System.Drawing.Size(366, 333);
+            this.tabPageDisplay.Size = new System.Drawing.Size(366, 331);
             this.tabPageDisplay.TabIndex = 1;
             this.tabPageDisplay.Text = "tabDisplay";
             this.tabPageDisplay.UseVisualStyleBackColor = true;
@@ -739,6 +740,8 @@ namespace PDFComp
             // FormOptions
             // 
             this.AcceptButton = this.buttonOK;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.CancelButton = this.buttonCancel;
             this.ClientSize = new System.Drawing.Size(552, 402);
             this.Controls.Add(this.tabControlOptions);
@@ -770,6 +773,7 @@ namespace PDFComp
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownReducedColor)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

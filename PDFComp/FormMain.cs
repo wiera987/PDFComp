@@ -19,17 +19,19 @@ using static PDFComp.PdfPanel;
 
 namespace PDFComp
 {
-    public partial class FormMain : Form
+    public partial class FormMain : DpiForm
     {
         private enum ComparisonMode { Page, Bookmark, Document }
         private ComparisonMode comparisonMode = ComparisonMode.Bookmark;
         private bool updatingLanguage;
         private readonly object[] defaultDiffTypeItems;
         private readonly string[] defaultJumpTexts;
-        private readonly (ToolStripButton Button, Image Preview, Image Original)[] compactToolbarButtons;
-        private Bitmap[] compactToolbarImages;
+        private readonly DpiIcon[] compactToolbarIcons;
+        private readonly DpiIcon[] normalToolbarIcons;
+        private readonly DpiControlFonts menuAndComboFonts = new DpiControlFonts();
+        private readonly int menuHeightAt96Dpi;
         private Font[] mainToolStripFonts;
-        private int mainToolStripFontDpi;
+        private int startupDpi;
         readonly Double ZoomInScale = 0.1;      // zoom : 10%..26%..80%..100%..200%..400%...900%  
         readonly Double ZoomOutScale = 0.01;    // scale:    -2%, -3%, -5%, +10%, +20%, +50%
         FormFind formFind = null;
@@ -52,11 +54,18 @@ namespace PDFComp
         public FormMain()
         {
             InitializeComponent();
-            compactToolbarButtons = new[] { toolStripButtonPanel1Prev, toolStripButtonPanel1Next,
+            DpiDialogSize.Bind(this, keepUserSize: true, fitWorkingArea: true);
+            menuHeightAt96Dpi = (int)Math.Round(menuStrip.Height * 96 / AutoScaleDimensions.Height);
+            menuAndComboFonts.Add(menuStrip);
+            menuAndComboFonts.Add(toolStripComboBoxDiffType.ComboBox);
+            compactToolbarIcons = new[] { toolStripButtonPanel1Prev, toolStripButtonPanel1Next,
                 toolStripButtonPanel2Prev, toolStripButtonPanel2Next,
                 toolStripButtonJumpScopeDiff, toolStripButtonJumpScopePage, toolStripButtonStaticMarker, toolStripButtonBlinkMarker }
-                .Select(button => (button, button.Image,
-                    (Image)Properties.Resources.ResourceManager.GetObject(button.Name + "OriginalImage"))).ToArray();
+                .Select(button => new DpiIcon(button.Name, button.Image, image => button.Image = image)).ToArray();
+            normalToolbarIcons = toolStrip2.Items.OfType<ToolStripButton>()
+                .Where(button => button.DisplayStyle == ToolStripItemDisplayStyle.Image
+                    && button.ImageScaling == ToolStripItemImageScaling.SizeToFit)
+                .Select(button => new DpiIcon(button.Name, button.Image, image => button.Image = image)).ToArray();
             InitializeRecentComparisons();
             defaultDiffTypeItems = toolStripComboBoxDiffType.Items.Cast<object>().ToArray();
             defaultJumpTexts = new[] { toolStripButtonPrevDiff.Text, toolStripButtonNextDiff.Text,
@@ -97,25 +106,22 @@ namespace PDFComp
             Disposed += (sender, e) =>
             {
                 DisposeMainToolStripFonts();
-                DisposeCompactToolbarImages();
+                menuAndComboFonts.Dispose();
+                foreach (DpiIcon icon in compactToolbarIcons)
+                {
+                    icon.Dispose();
+                }
             };
         }
 
         protected override void OnLoad(EventArgs e)
         {
+            startupDpi = DeviceDpi;
             ScaleMainToolStrip();
             base.OnLoad(e);
         }
 
-        protected override void OnDpiChanged(DpiChangedEventArgs e)
-        {
-            base.OnDpiChanged(e);
-
-            // Apply the toolbar sizes after WinForms finishes scaling the window and its controls.
-            BeginInvoke((MethodInvoker)ScaleMainToolStrip);
-        }
-
-        // Rebuild fixed toolbar sizes from the 96-DPI designer values on each monitor.
+        // Scale fixed toolbar sizes from the 96-DPI designer values when the main window loads.
         private void ScaleMainToolStrip()
         {
             Size Scale(int width, int height)
@@ -127,13 +133,23 @@ namespace PDFComp
             toolStrip2.SuspendLayout();
             try
             {
+                menuStrip.Height = LogicalToDeviceUnits(menuHeightAt96Dpi);
                 toolStrip2.Height = LogicalToDeviceUnits(33);
                 toolStrip2.Padding = new Padding(0, 0, LogicalToDeviceUnits(1), 0);
                 ScaleMainToolStripFonts();
+                menuAndComboFonts.Apply(DeviceDpi);
                 Size imageSize = Scale(24, 24);
                 bool imageSizeChanged = toolStrip2.ImageScalingSize != imageSize;
                 toolStrip2.ImageScalingSize = imageSize;
-                ScaleCompactToolbarImages(Scale(16, 16));
+                foreach (DpiIcon icon in compactToolbarIcons)
+                {
+                    icon.Update(LogicalToDeviceUnits(16));
+                }
+
+                foreach (DpiIcon icon in normalToolbarIcons)
+                {
+                    icon.Update(imageSize.Width, scaleImage: false);
+                }
                 Padding itemMargin = new Padding(0, LogicalToDeviceUnits(1), 0, LogicalToDeviceUnits(2));
                 foreach (ToolStripItem item in toolStrip2.Items)
                 {
@@ -168,62 +184,9 @@ namespace PDFComp
             }
         }
 
-        // Render the original compact icons with the same ToolStrip renderer used at 100%.
-        private void ScaleCompactToolbarImages(Size size)
-        {
-            if (compactToolbarImages != null && compactToolbarImages[0].Size == size)
-            {
-                return;
-            }
-
-            Bitmap[] images = new Bitmap[compactToolbarButtons.Length];
-            using (var renderingItem = new ToolStripButton())
-            {
-                Rectangle bounds = new Rectangle(Point.Empty, size);
-                for (int i = 0; i < compactToolbarButtons.Length; i++)
-                {
-                    var (button, preview, original) = compactToolbarButtons[i];
-                    if (preview.Size == size)
-                    {
-                        images[i] = new Bitmap(preview);
-                    }
-                    else
-                    {
-                        images[i] = new Bitmap(size.Width, size.Height);
-                        using (Graphics graphics = Graphics.FromImage(images[i]))
-                        {
-                            toolStrip2.Renderer.DrawItemImage(
-                                new ToolStripItemImageRenderEventArgs(graphics, renderingItem, original, bounds));
-                        }
-                    }
-
-                    button.Image = images[i];
-                }
-            }
-
-            DisposeCompactToolbarImages();
-            compactToolbarImages = images;
-        }
-
-        private void DisposeCompactToolbarImages()
-        {
-            if (compactToolbarImages != null)
-            {
-                foreach (Bitmap image in compactToolbarImages)
-                {
-                    image.Dispose();
-                }
-            }
-        }
-
         // Recreate the toolbar fonts in device pixels so text measurement follows the current DPI.
         private void ScaleMainToolStripFonts()
         {
-            if (mainToolStripFontDpi == DeviceDpi)
-            {
-                return;
-            }
-
             Font ScaleFont(Font font, int pixelsAt96Dpi)
             {
                 return new Font(font.FontFamily, LogicalToDeviceUnits(pixelsAt96Dpi), font.Style,
@@ -246,9 +209,7 @@ namespace PDFComp
             toolStripSplitButtonCompare.Font = fonts[1];
             toolStripLabelResult.Font = fonts[2];
             toolStripLabelZoom.Font = fonts[3];
-            DisposeMainToolStripFonts();
             mainToolStripFonts = fonts;
-            mainToolStripFontDpi = DeviceDpi;
         }
 
         private void DisposeMainToolStripFonts()
@@ -749,9 +710,10 @@ namespace PDFComp
 
         private void usageToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormUsage form = new FormUsage();
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ShowDialog();
+            using (FormUsage form = new FormUsage())
+            {
+                form.ShowDialog(this);
+            }
         }
 
         private void outputDebugLogToolStripMenuItem_Click(object sender, EventArgs e)
@@ -761,9 +723,10 @@ namespace PDFComp
 
         private void AboutPDFCompToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormAbout form = new FormAbout();
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ShowDialog();
+            using (FormAbout form = new FormAbout())
+            {
+                form.ShowDialog(this);
+            }
         }
 
         private void ComparePageToolStripMenuItem_Click(object sender, EventArgs e)
@@ -811,7 +774,7 @@ namespace PDFComp
         {
             if (formFind == null)
             {
-                formFind = new FormFind();
+                formFind = new FormFind(startupDpi);
                 formFind._pdfPanel1 = pdfPanel1;
                 formFind._pdfPanel2 = pdfPanel2;
                 formFind.StartPosition = FormStartPosition.Manual;
@@ -1291,4 +1254,57 @@ namespace PDFComp
         }
 
     }
+
+    internal sealed class DpiIcon : IDisposable
+    {
+        private readonly Image normalImage;
+        private readonly Image highDpiImage;
+        private readonly Action<Image> assign;
+        private Bitmap resizedImage;
+        private int currentSize;
+
+        internal DpiIcon(string resourceName, Image normalImage, Action<Image> assign)
+        {
+            this.normalImage = normalImage;
+            this.assign = assign;
+            highDpiImage = (Image)Properties.Resources.ResourceManager.GetObject(resourceName + "HighDpiImage");
+        }
+
+        // Use an exact-size resource when available and own only the generated intermediate bitmap.
+        internal void Update(int size, bool scaleImage = true)
+        {
+            if (currentSize == size)
+            {
+                return;
+            }
+
+            Image source = size > normalImage.Width ? highDpiImage ?? normalImage : normalImage;
+            Bitmap next = scaleImage && source.Width != size ? new Bitmap(source, size, size) : null;
+            assign(next ?? source);
+            Dispose();
+            resizedImage = next;
+            currentSize = size;
+        }
+
+        internal static void Bind(UserControl owner, Action apply, params DpiIcon[] icons)
+        {
+            owner.HandleCreated += (sender, e) => apply();
+            owner.Load += (sender, e) => owner.BeginInvoke(apply);
+
+            owner.Disposed += (sender, e) =>
+            {
+                foreach (DpiIcon icon in icons)
+                {
+                    icon.Dispose();
+                }
+            };
+        }
+
+        public void Dispose()
+        {
+            resizedImage?.Dispose();
+            resizedImage = null;
+        }
+    }
+
 }

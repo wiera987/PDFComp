@@ -33,8 +33,12 @@
             this.richTextBoxInfo = new System.Windows.Forms.RichTextBox();
             this.pictureBoxLeft = new System.Windows.Forms.PictureBox();
             this.pictureBoxRight = new System.Windows.Forms.PictureBox();
+            this.panelHeader = new System.Windows.Forms.Panel();
+            this.panelInfo = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxLeft)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxRight)).BeginInit();
+            this.panelHeader.SuspendLayout();
+            this.panelInfo.SuspendLayout();
             this.SuspendLayout();
             // 
             // buttonClear
@@ -49,14 +53,12 @@
             // 
             // richTextBoxInfo
             // 
-            this.richTextBoxInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.richTextBoxInfo.DetectUrls = false;
+            this.richTextBoxInfo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.richTextBoxInfo.Font = new System.Drawing.Font("MS UI Gothic", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.richTextBoxInfo.Location = new System.Drawing.Point(5, 41);
+            this.richTextBoxInfo.Location = new System.Drawing.Point(5, 0);
             this.richTextBoxInfo.Name = "richTextBoxInfo";
-            this.richTextBoxInfo.Size = new System.Drawing.Size(794, 412);
+            this.richTextBoxInfo.Size = new System.Drawing.Size(794, 409);
             this.richTextBoxInfo.TabIndex = 1;
             this.richTextBoxInfo.Text = "";
             // 
@@ -78,22 +80,40 @@
             this.pictureBoxRight.TabIndex = 3;
             this.pictureBoxRight.TabStop = false;
             // 
+            // panelHeader
+            //
+            this.panelHeader.Controls.Add(this.pictureBoxRight);
+            this.panelHeader.Controls.Add(this.pictureBoxLeft);
+            this.panelHeader.Controls.Add(this.buttonClear);
+            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelHeader.Name = "panelHeader";
+            this.panelHeader.Size = new System.Drawing.Size(800, 41);
+            this.panelHeader.SizeChanged += new System.EventHandler(this.PanelHeader_SizeChanged);
+            //
+            // panelInfo
+            //
+            this.panelInfo.Controls.Add(this.richTextBoxInfo);
+            this.panelInfo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelInfo.Location = new System.Drawing.Point(0, 41);
+            this.panelInfo.Name = "panelInfo";
+            this.panelInfo.Padding = new System.Windows.Forms.Padding(5, 0, 1, 0);
+            this.panelInfo.Size = new System.Drawing.Size(800, 409);
+            //
             // FormDiffInfo
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.pictureBoxLeft);
-            this.Controls.Add(this.pictureBoxRight);
-            this.Controls.Add(this.richTextBoxInfo);
-            this.Controls.Add(this.buttonClear);
+            this.Controls.Add(this.panelInfo);
+            this.Controls.Add(this.panelHeader);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FormDiffInfo";
             this.Text = "DiffInfo";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormDiffInfo_FormClosing);
-            this.Resize += new System.EventHandler(this.FormDiffInfo_Resize);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxLeft)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxRight)).EndInit();
+            this.panelHeader.ResumeLayout(false);
+            this.panelInfo.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -104,5 +124,7 @@
         private System.Windows.Forms.RichTextBox richTextBoxInfo;
         private System.Windows.Forms.PictureBox pictureBoxLeft;
         private System.Windows.Forms.PictureBox pictureBoxRight;
+        private System.Windows.Forms.Panel panelHeader;
+        private System.Windows.Forms.Panel panelInfo;
     }
 }

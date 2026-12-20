@@ -139,8 +139,8 @@
             // 
             // FormAbout
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(558, 244);
             this.Controls.Add(this.labelPDFComp);
             this.Controls.Add(this.labelViewOnGitHub);
@@ -154,6 +154,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FormAbout";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "About PDFComp";
             this.MouseClick += new System.Windows.Forms.MouseEventHandler(this.FormAbout_MouseClick);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxIcon)).EndInit();

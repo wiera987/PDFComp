@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -20,9 +19,26 @@ namespace PDFComp
         public PdfPanel _pdfPanel1;
         public PdfPanel _pdfPanel2;
 
-        public FormFind()
+        public FormFind() : this(null)
+        {
+        }
+
+        internal FormFind(int? startupDpi)
         {
             InitializeComponent();
+            var leftIcon = new DpiIcon(buttonNext1.Name, buttonNext1.Image, image => buttonNext1.Image = image);
+            var rightIcon = new DpiIcon(buttonNext2.Name, buttonNext2.Image, image => buttonNext2.Image = image);
+            Load += (sender, e) =>
+            {
+                int size = (int)Math.Round(8 * (startupDpi ?? DeviceDpi) / 96.0);
+                leftIcon.Update(size);
+                rightIcon.Update(size);
+            };
+            Disposed += (sender, e) =>
+            {
+                leftIcon.Dispose();
+                rightIcon.Dispose();
+            };
 
             _combobox_operating = false;
             _textDirty = true;

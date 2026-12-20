@@ -33,7 +33,11 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.button1 = new System.Windows.Forms.Button();
             this.linkLabelHowTo = new System.Windows.Forms.LinkLabel();
+            this.panelContent = new System.Windows.Forms.Panel();
+            this.panelButtons = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panelContent.SuspendLayout();
+            this.panelButtons.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -60,7 +64,7 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(657, 689);
+            this.button1.Location = new System.Drawing.Point(657, 8);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 2;
@@ -82,23 +86,45 @@
             this.linkLabelHowTo.UseCompatibleTextRendering = true;
             this.linkLabelHowTo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelHowTo_LinkClicked);
             // 
+            // panelContent
+            // 
+            this.panelContent.AutoScroll = true;
+            this.panelContent.Controls.Add(this.pictureBox1);
+            this.panelContent.Controls.Add(this.linkLabelHowTo);
+            this.panelContent.Controls.Add(this.label1);
+            this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelContent.Location = new System.Drawing.Point(0, 0);
+            this.panelContent.Name = "panelContent";
+            this.panelContent.Size = new System.Drawing.Size(832, 661);
+            this.panelContent.TabIndex = 0;
+            this.panelContent.MouseClick += new System.Windows.Forms.MouseEventHandler(this.FormUsage_MouseClick);
+            // 
+            // panelButtons
+            // 
+            this.panelButtons.Controls.Add(this.button1);
+            this.panelButtons.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelButtons.Location = new System.Drawing.Point(0, 661);
+            this.panelButtons.Name = "panelButtons";
+            this.panelButtons.Size = new System.Drawing.Size(832, 40);
+            this.panelButtons.TabIndex = 4;
+            // 
             // FormUsage
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(823, 725);
-            this.Controls.Add(this.linkLabelHowTo);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.label1);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.ClientSize = new System.Drawing.Size(832, 701);
+            this.Controls.Add(this.panelContent);
+            this.Controls.Add(this.panelButtons);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FormUsage";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "PDFComp - Usage";
-            this.MouseClick += new System.Windows.Forms.MouseEventHandler(this.FormUsage_MouseClick);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panelContent.ResumeLayout(false);
+            this.panelContent.PerformLayout();
+            this.panelButtons.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -108,5 +134,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.LinkLabel linkLabelHowTo;
+        private System.Windows.Forms.Panel panelContent;
+        private System.Windows.Forms.Panel panelButtons;
     }
 }

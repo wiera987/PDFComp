@@ -66,13 +66,12 @@ namespace PDFComp
             public double Zoom;
             public PdfViewerZoomMode ZoomMode;
             public PdfRotation Rotation;
-            public int Dpi;
 
             public bool Equals(HistoryLayout other)
             {
                 return Viewport == other.Viewport && DisplaySize == other.DisplaySize &&
                     Zoom == other.Zoom && ZoomMode == other.ZoomMode &&
-                    Rotation == other.Rotation && Dpi == other.Dpi;
+                    Rotation == other.Rotation;
             }
         }
 
@@ -188,8 +187,7 @@ namespace PDFComp
                 DisplaySize = renderer.DisplayRectangle.Size,
                 Zoom = renderer.Zoom,
                 ZoomMode = renderer.ZoomMode,
-                Rotation = renderer.Rotation,
-                Dpi = renderer.DeviceDpi
+                Rotation = renderer.Rotation
             };
         }
 

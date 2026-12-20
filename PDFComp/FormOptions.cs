@@ -1,4 +1,4 @@
-
+﻿
 using PdfiumViewer;
 using System;
 using System.Windows.Forms;
@@ -37,6 +37,27 @@ namespace PDFComp
         public FormOptions()
         {
             InitializeComponent();
+            var languageIcon = new DpiIcon("languageIcon", pictureBox1.Image, image => pictureBox1.Image = image);
+            float designDpi = AutoScaleDimensions.Width;
+            int rowHeight = treeViewOptions.ItemHeight;
+            int treeHeight = treeViewOptions.Height;
+            int tabHeight = tabControlOptions.Height;
+            DpiDialogSize.Bind(this, fitWorkingArea: true, scaleControls: dpi =>
+            {
+                languageIcon.Update((int)Math.Round(20 * dpi / 96.0));
+                int Scale(int value) => (int)Math.Round(value * dpi / (double)designDpi);
+                treeViewOptions.ItemHeight = (int)Math.Round(rowHeight * dpi / 96.0);
+
+                DpiDialogSize.FitButtonRow(this, dpi, buttonOK, buttonCancel);
+                int bodyBottom = Math.Min(buttonOK.Top, buttonCancel.Top) - (int)Math.Round(6 * dpi / 96.0);
+                treeViewOptions.Height = Math.Max(1, Math.Min(Scale(treeHeight), bodyBottom - treeViewOptions.Top));
+                tabControlOptions.Height = Math.Max(1, Math.Min(Scale(tabHeight), bodyBottom - tabControlOptions.Top));
+                foreach (TabPage page in tabControlOptions.TabPages)
+                {
+                    page.AutoScroll = tabControlOptions.Height < Scale(tabHeight);
+                }
+            }, fixedButtons: new[] { buttonOK, buttonCancel });
+            Disposed += (sender, e) => languageIcon.Dispose();
             defaultBoundsFallbackItems = new[] { comboBoxBoundsFallback.Items[0],
                 comboBoxBoundsFallback.Items[1], comboBoxBoundsFallback.Items[2] };
 

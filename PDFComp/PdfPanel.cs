@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -301,14 +301,40 @@ namespace PDFComp
             toolStripTextBoxFile.AutoSize = false;
             toolStripTextBoxFile.TextBox.HandleCreated += (sender, args) => RefreshSourcePlaceholder();
             toolStrip1.Layout += ToolStrip1_Layout;
-            toolStripTextBoxPageInput.TextBox.DpiChangedAfterParent += (sender, e) =>
+            int toolbarHeightAt96Dpi = toolStrip1.Height;
+            var fonts = new DpiControlFonts();
+            fonts.Add(toolStrip1);
+            fonts.Add(toolStripTextBoxFile.Font, font => toolStripTextBoxFile.Font = font);
+            fonts.Add(toolStripTextBoxPageInput.Font, font => toolStripTextBoxPageInput.Font = font);
+            fonts.Add(contextMenuStripPdf);
+            fonts.Add(labelSourceError);
+            fonts.Add(linkLabelSourceErrorDetails);
+            fonts.Add(buttonSourceErrorClose);
+            if (_historyBookmarks != null)
             {
+                fonts.Add(_historyBookmarks);
+            }
+
+            Disposed += (sender, e) => fonts.Dispose();
+            var historyBack = new DpiIcon(toolStripButtonHistoryBack.Name, toolStripButtonHistoryBack.Image,
+                image => toolStripButtonHistoryBack.Image = image);
+            var historyForward = new DpiIcon(toolStripButtonHistoryForward.Name, toolStripButtonHistoryForward.Image,
+                image => toolStripButtonHistoryForward.Image = image);
+            DpiIcon.Bind(this, () =>
+            {
+                toolStrip1.Height = LogicalToDeviceUnits(toolbarHeightAt96Dpi);
+                fonts.Apply(DeviceDpi);
                 if (toolStripTextBoxPageInput.Available)
                 {
                     UpdatePageInputWidth();
-                    toolStrip1.PerformLayout();
                 }
-            };
+
+                int size = LogicalToDeviceUnits(20);
+                toolStrip1.ImageScalingSize = new Size(size, size);
+                historyBack.Update(size, scaleImage: false);
+                historyForward.Update(size, scaleImage: false);
+                toolStrip1.PerformLayout();
+            }, historyBack, historyForward);
             toolStrip1.PerformLayout();
             this.MouseWheel += PdfPanel_MouseWheel;
 

@@ -26,11 +26,11 @@ Even documents that are difficult to follow with automatic comparison alone can 
 | Navigation | (Automatic) Jump to pages with differences; (Manual) synchronized page turning, individual page turning, and keyboard shortcuts. |
 | Auxiliary Features | Text search, text copy, image copy, bookmark copy, and clearing markers. |
 
-### Changes in PDFComp 3.3.0
-- **Added Japanese and German interfaces.** PDFComp can also follow the Windows display language.
-- **Added view history to both PDF views.** Go back to a location you were reviewing and forward again.
-- **Added keyboard shortcuts for jumping between differences.** Use the keyboard to move through successive differences in either direction.
-- **Improved difference navigation and comparison bounds.** Fixed jumps across blank pages and improved comparison within selected areas in PDFs with mixed page sizes or rotations.
+### Changes in PDFComp 3.4.0
+- **Open PDFs using URLs.** You can now enter HTTP or HTTPS URLs, as well as local file paths, in the address bar for either PDF.
+- **Recently compared PDF pairs.** You can now reopen up to five recently compared PDF pairs from the File menu.
+- **Confirmation before opening external links.** PDFComp now asks for confirmation before opening external links in PDFs. Automatic actions embedded in PDFs have also been disabled.
+- **Faster text comparison.** Improved performance when comparing long text in PDFs with hundreds of pages, both with and without character attribute comparison enabled. The maximum speedup across these comparisons was 3x.
 
 ### Application requirements
 
@@ -103,7 +103,7 @@ the custom PdfiumViewer must be extracted into a folder placed at the same direc
 
 3. Download the DLL from [PDFium binaries](https://github.com/bblanchon/pdfium-binaries) and place it in the same folder as `PDFComp.exe`.
 
-    * `pdfium.dll` : VERSION=149.0  BUILD=7811
+    * `pdfium.dll` : VERSION=159.0  BUILD=8152
 
 4. Finally, build the `PDFComp` project.
 
